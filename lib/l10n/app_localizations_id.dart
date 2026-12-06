@@ -190,7 +190,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpLimitsContent =>
-      'Keenam nilai wajib diisi. Setiap nilai harus berupa angka positif hingga 1.000.000.000 dengan paling banyak 3 angka desimal. Barang dianggap kaku dan identik, semuanya dengan orientasi yang sama dalam kisi lurus: tanpa orientasi campuran atau miring, bantalan, ketebalan dinding, berat, atau kerapuhan. Satuan hanya menjadi label hasil; nilai tidak dikonversi.';
+      'Keenam nilai wajib diisi. Setiap nilai harus berupa angka positif hingga 1.000.000.000 dengan paling banyak 3 angka desimal. Gunakan koma untuk desimal, misalnya 8,5. Jangan memakai pemisah ribuan: ketik 1000, bukan 1.000 atau 1 000, dan jangan mencampur titik dengan koma. Barang dianggap kaku dan identik, semuanya dengan orientasi yang sama dalam kisi lurus: tanpa orientasi campuran atau miring, bantalan, ketebalan dinding, berat, atau kerapuhan. Satuan hanya menjadi label hasil; nilai tidak dikonversi.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Data Lokal & Iklan';

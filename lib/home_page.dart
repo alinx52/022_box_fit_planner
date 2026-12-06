@@ -12,6 +12,7 @@ import 'app_language_menu.dart';
 import 'design_system.dart';
 import 'fit_calculator.dart';
 import 'l10n/app_localizations.dart';
+import 'locale_decimal.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({
@@ -58,9 +59,19 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  _InputError? _validate(String raw) {
-    final valueText = raw.trim();
-    if (valueText.isEmpty) return _InputError.required;
+  String get _decimalSeparator =>
+      decimalSeparatorFor(Localizations.localeOf(context).toString());
+
+  _InputError? _validate(String raw, String decimalSeparator) {
+    if (raw.trim().isEmpty) return _InputError.required;
+    // Locale digits become ASCII and the locale's decimal separator becomes
+    // '.'. Mixed separators, spaces and thousands groups such as "1,000" in
+    // English or "1.000" in German are rejected, never silently stripped.
+    final valueText = normalizeDecimalInput(
+      raw,
+      decimalSeparator: decimalSeparator,
+    );
+    if (valueText == null) return _InputError.number;
     final value = double.tryParse(valueText);
     if (value == null) return _InputError.number;
     if (!value.isFinite) return _InputError.finite;
@@ -77,9 +88,10 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _calculate() {
+    final decimalSeparator = _decimalSeparator;
     final newErrors = <_DimensionField, _InputError>{};
     for (final entry in _controllers.entries) {
-      final error = _validate(entry.value.text);
+      final error = _validate(entry.value.text, decimalSeparator);
       if (error != null) newErrors[entry.key] = error;
     }
     if (newErrors.isNotEmpty) {
@@ -91,8 +103,12 @@ class _HomePageState extends State<HomePage> {
       return;
     }
 
-    double value(_DimensionField field) =>
-        double.parse(_controllers[field]!.text.trim());
+    double value(_DimensionField field) => double.parse(
+      normalizeDecimalInput(
+        _controllers[field]!.text,
+        decimalSeparator: decimalSeparator,
+      )!,
+    );
     final box = Dimensions(
       value(_DimensionField.boxLength),
       value(_DimensionField.boxWidth),
@@ -138,6 +154,37 @@ class _HomePageState extends State<HomePage> {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // The primary action stays pinned above the footer so it is always
+          // within the first phone viewport, whatever the font or locale.
+          SafeArea(
+            top: false,
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: FilledButton.icon(
+                      key: const ValueKey('calculate-fit'),
+                      onPressed: _calculate,
+                      icon: const Icon(Icons.calculate_outlined),
+                      label: Text(l10n.calculateFit),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    flex: 2,
+                    child: OutlinedButton(
+                      key: const ValueKey('reset'),
+                      onPressed: _reset,
+                      child: Text(l10n.reset, textAlign: TextAlign.center),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           SafeArea(
             top: false,
             bottom: false,
@@ -187,29 +234,6 @@ class _HomePageState extends State<HomePage> {
               ],
               controllers: _controllers,
               errors: _errors,
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: FilledButton.icon(
-                    key: const ValueKey('calculate-fit'),
-                    onPressed: _calculate,
-                    icon: const Icon(Icons.calculate_outlined),
-                    label: Text(l10n.calculateFit),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Flexible(
-                  flex: 2,
-                  child: OutlinedButton(
-                    key: const ValueKey('reset'),
-                    onPressed: _reset,
-                    child: Text(l10n.reset, textAlign: TextAlign.center),
-                  ),
-                ),
-              ],
             ),
             if (_results case final results?) ...[
               const SizedBox(height: 24),
@@ -344,13 +368,16 @@ class _DimensionSection extends StatelessWidget {
                     ),
                 ];
                 if (constraints.maxWidth < 480) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                  // Two columns on phones: labels get twice the width of a
+                  // three-across row while the Calculate action stays within
+                  // the first screen.
+                  final cellWidth = (constraints.maxWidth - 8) / 2;
+                  return Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
-                      for (var index = 0; index < inputs.length; index++) ...[
-                        if (index > 0) const SizedBox(height: 8),
-                        inputs[index],
-                      ],
+                      for (final input in inputs)
+                        SizedBox(width: cellWidth, child: input),
                     ],
                   );
                 }
@@ -480,10 +507,14 @@ class _ResultCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
-    String dimension(double value) => formatMeasurement(value);
+    final decimalSeparator = decimalSeparatorFor(
+      Localizations.localeOf(context).toString(),
+    );
+    String dimension(double value) =>
+        formatMeasurement(value, decimalSeparator: decimalSeparator);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     String measurement(double value) {
-      final formatted = formatMeasurement(value);
+      final formatted = dimension(value);
       final text = unit == 'none' ? formatted : '$formatted $unit';
       // Isolate "value unit" so RTL sentences do not reorder it.
       return isRtl ? '\u2066$text\u2069' : text;

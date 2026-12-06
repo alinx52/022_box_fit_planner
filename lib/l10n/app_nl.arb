@@ -53,7 +53,7 @@
   "helpExampleTitle": "Voorbeeld",
   "helpExampleContent": "Doos 100 × 60 × 40 cm, voorwerp 30 × 20 × 10 cm.\nBeste pasvorm: 20 × 30 × 10 — Over de lengte: 5, Over de breedte: 2, Lagen: 4, Totaal voorwerpen: 40. Ongebruikte lengte, breedte en hoogte zijn allemaal 0 cm. In de stand 30 × 20 × 10 passen er maar 36.",
   "helpLimitsTitle": "Validatie & Beperkingen",
-  "helpLimitsContent": "Alle zes waarden zijn verplicht. Elke waarde moet een positief getal tot 1.000.000.000 zijn met maximaal 3 decimalen. Voorwerpen gelden als stijf en identiek, allemaal in dezelfde stand in een recht raster: geen gemengde of schuine standen, opvulling, wanddikte, gewicht of breekbaarheid. De eenheid labelt alleen de resultaten; waarden worden niet omgerekend.",
+  "helpLimitsContent": "Alle zes waarden zijn verplicht. Elke waarde moet een positief getal tot 1.000.000.000 zijn met maximaal 3 decimalen. Gebruik voor decimalen een komma, zoals in 8,5. Gebruik geen scheidingsteken voor duizendtallen: typ 1000, niet 1.000 of 1 000, en combineer punt en komma niet. Voorwerpen gelden als stijf en identiek, allemaal in dezelfde stand in een recht raster: geen gemengde of schuine standen, opvulling, wanddikte, gewicht of breekbaarheid. De eenheid labelt alleen de resultaten; waarden worden niet omgerekend.",
   "helpDataAndPrivacyTitle": "Lokale gegevens & Advertenties",
   "helpDataAndPrivacyContent": "Berekeningen gebeuren op je apparaat. Afmetingen worden niet opgeslagen of verzonden en verdwijnen als je de app sluit; alleen je taalkeuze wordt op het apparaat bewaard. Onderaan het scherm staat een standaard banneradvertentie die een internetverbinding nodig heeft.",
   "adPrivacyOptions": "Privacyopties voor advertenties",

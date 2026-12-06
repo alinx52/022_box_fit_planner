@@ -53,7 +53,7 @@
   "helpExampleTitle": "Ejemplo",
   "helpExampleContent": "Caja 100 × 60 × 40 cm, artículo 30 × 20 × 10 cm.\nMejor ajuste: 20 × 30 × 10 — A lo largo: 5, A lo ancho: 2, Capas: 4, Total de artículos: 40. El largo, el ancho y el alto sin usar son 0 cm. La orientación 30 × 20 × 10 solo admite 36.",
   "helpLimitsTitle": "Validaciones y límites",
-  "helpLimitsContent": "Los seis valores son obligatorios. Cada uno debe ser un número positivo de hasta 1.000.000.000 con un máximo de 3 decimales. Se suponen artículos rígidos e idénticos, todos en la misma orientación en una cuadrícula recta: no se consideran orientaciones mixtas ni inclinadas, relleno, grosor de las paredes, peso ni fragilidad. La unidad solo etiqueta los resultados; los valores no se convierten.",
+  "helpLimitsContent": "Los seis valores son obligatorios. Cada uno debe ser un número positivo de hasta 1.000.000.000 con un máximo de 3 decimales. Para los decimales, usa la coma, como en 8,5. No uses separadores de miles: escribe 1000, no 1.000 ni 1 000, y no combines el punto con la coma. Se suponen artículos rígidos e idénticos, todos en la misma orientación en una cuadrícula recta: no se consideran orientaciones mixtas ni inclinadas, relleno, grosor de las paredes, peso ni fragilidad. La unidad solo etiqueta los resultados; los valores no se convierten.",
   "helpDataAndPrivacyTitle": "Datos locales y anuncios",
   "helpDataAndPrivacyContent": "Los cálculos se hacen en tu dispositivo. Las dimensiones no se guardan ni se envían y se borran al cerrar la app; solo se guarda en el dispositivo el idioma elegido. En la parte inferior de la pantalla aparece un banner publicitario estándar que necesita conexión a internet.",
   "adPrivacyOptions": "Opciones de privacidad publicitaria",

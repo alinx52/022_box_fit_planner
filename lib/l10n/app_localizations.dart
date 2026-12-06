@@ -448,7 +448,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpLimitsContent.
   ///
   /// In en, this message translates to:
-  /// **'All six values are required. Each must be a positive number up to 1,000,000,000 with at most 3 decimal places. Items are treated as rigid and identical, all in one orientation in a straight grid: no mixed or angled placement, padding, wall thickness, weight or fragility. The unit only labels results; values are not converted.'**
+  /// **'All six values are required. Each must be a positive number up to 1,000,000,000 with at most 3 decimal places. For decimals, use a period, as in 8.5. Do not use thousands separators: enter 1000, not 1,000 or 1 000, and do not mix periods and commas. Items are treated as rigid and identical, all in one orientation in a straight grid: no mixed or angled placement, padding, wall thickness, weight or fragility. The unit only labels results; values are not converted.'**
   String get helpLimitsContent;
 
   /// No description provided for @helpDataAndPrivacyTitle.

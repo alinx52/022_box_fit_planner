@@ -190,7 +190,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpLimitsContent =>
-      'Les six valeurs sont obligatoires. Chacune doit être un nombre positif d’au plus 1 000 000 000, avec 3 décimales au maximum. Les articles sont supposés rigides et identiques, tous orientés de la même façon dans une grille droite : pas d’orientations mixtes ou inclinées, de calage, d’épaisseur de paroi, de poids ni de fragilité. L’unité sert uniquement à étiqueter les résultats ; les valeurs ne sont pas converties.';
+      'Les six valeurs sont obligatoires. Chacune doit être un nombre positif d’au plus 1 000 000 000, avec 3 décimales au maximum. Pour les décimales, utilisez la virgule, comme dans 8,5. N’utilisez pas de séparateur de milliers : saisissez 1000, et non 1.000 ou 1 000, et ne combinez pas le point et la virgule. Les articles sont supposés rigides et identiques, tous orientés de la même façon dans une grille droite : pas d’orientations mixtes ou inclinées, de calage, d’épaisseur de paroi, de poids ni de fragilité. L’unité sert uniquement à étiqueter les résultats ; les valeurs ne sont pas converties.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Données locales et publicités';

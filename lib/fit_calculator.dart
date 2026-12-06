@@ -86,10 +86,13 @@ List<FitResult> calculateFits(Dimensions box, Dimensions item) {
   return results;
 }
 
-String formatMeasurement(double value) {
+/// Formats [value] with at most 3 decimals and no trailing zeros, using
+/// [decimalSeparator] (`.` or `,`) as the decimal mark.
+String formatMeasurement(double value, {String decimalSeparator = '.'}) {
   if (value.abs() < 0.0005) return '0';
   return value
       .toStringAsFixed(3)
       .replaceFirst(RegExp(r'0+$'), '')
-      .replaceFirst(RegExp(r'\.$'), '');
+      .replaceFirst(RegExp(r'\.$'), '')
+      .replaceFirst('.', decimalSeparator);
 }

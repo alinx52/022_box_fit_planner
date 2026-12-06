@@ -190,7 +190,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpLimitsContent =>
-      'Cả sáu giá trị đều bắt buộc. Mỗi giá trị phải là số dương không quá 1.000.000.000, tối đa 3 chữ số thập phân. Vật phẩm được coi là cứng và giống hệt nhau, tất cả cùng một hướng trong lưới thẳng: không tính hướng trộn lẫn hoặc đặt nghiêng, vật liệu đệm, độ dày thành hộp, trọng lượng hay độ dễ vỡ. Đơn vị chỉ dùng để ghi nhãn kết quả; giá trị không được quy đổi.';
+      'Cả sáu giá trị đều bắt buộc. Mỗi giá trị phải là số dương không quá 1.000.000.000, tối đa 3 chữ số thập phân. Dùng dấu phẩy cho phần thập phân, ví dụ 8,5. Không dùng dấu phân cách hàng nghìn: nhập 1000, không phải 1.000 hay 1 000, và không trộn dấu chấm với dấu phẩy. Vật phẩm được coi là cứng và giống hệt nhau, tất cả cùng một hướng trong lưới thẳng: không tính hướng trộn lẫn hoặc đặt nghiêng, vật liệu đệm, độ dày thành hộp, trọng lượng hay độ dễ vỡ. Đơn vị chỉ dùng để ghi nhãn kết quả; giá trị không được quy đổi.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dữ liệu cục bộ & Quảng cáo';

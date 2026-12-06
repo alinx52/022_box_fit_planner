@@ -53,7 +53,7 @@
   "helpExampleTitle": "Ví dụ",
   "helpExampleContent": "Hộp 100 × 60 × 40 cm, vật phẩm 30 × 20 × 10 cm.\nCách xếp tốt nhất: 20 × 30 × 10 — Theo chiều dài: 5, Theo chiều rộng: 2, Số lớp: 4, Tổng vật phẩm: 40. Chiều dài, chiều rộng và chiều cao còn lại đều là 0 cm. Hướng 30 × 20 × 10 chỉ chứa được 36.",
   "helpLimitsTitle": "Xác thực & Giới hạn",
-  "helpLimitsContent": "Cả sáu giá trị đều bắt buộc. Mỗi giá trị phải là số dương không quá 1.000.000.000, tối đa 3 chữ số thập phân. Vật phẩm được coi là cứng và giống hệt nhau, tất cả cùng một hướng trong lưới thẳng: không tính hướng trộn lẫn hoặc đặt nghiêng, vật liệu đệm, độ dày thành hộp, trọng lượng hay độ dễ vỡ. Đơn vị chỉ dùng để ghi nhãn kết quả; giá trị không được quy đổi.",
+  "helpLimitsContent": "Cả sáu giá trị đều bắt buộc. Mỗi giá trị phải là số dương không quá 1.000.000.000, tối đa 3 chữ số thập phân. Dùng dấu phẩy cho phần thập phân, ví dụ 8,5. Không dùng dấu phân cách hàng nghìn: nhập 1000, không phải 1.000 hay 1 000, và không trộn dấu chấm với dấu phẩy. Vật phẩm được coi là cứng và giống hệt nhau, tất cả cùng một hướng trong lưới thẳng: không tính hướng trộn lẫn hoặc đặt nghiêng, vật liệu đệm, độ dày thành hộp, trọng lượng hay độ dễ vỡ. Đơn vị chỉ dùng để ghi nhãn kết quả; giá trị không được quy đổi.",
   "helpDataAndPrivacyTitle": "Dữ liệu cục bộ & Quảng cáo",
   "helpDataAndPrivacyContent": "Việc tính toán diễn ra trên thiết bị của bạn. Kích thước không được lưu hay gửi đi và sẽ mất khi đóng ứng dụng; chỉ ngôn ngữ bạn chọn được lưu trên thiết bị. Một quảng cáo biểu ngữ tiêu chuẩn hiển thị ở cuối màn hình và cần kết nối internet.",
   "adPrivacyOptions": "Tùy chọn quyền riêng tư quảng cáo",

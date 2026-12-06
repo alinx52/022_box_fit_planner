@@ -190,7 +190,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpLimitsContent =>
-      'Tutti e sei i valori sono obbligatori. Ognuno deve essere un numero positivo fino a 1.000.000.000 con al massimo 3 decimali. Gli oggetti sono considerati rigidi e identici, tutti con lo stesso orientamento in una griglia dritta: niente orientamenti misti o inclinati, imbottitura, spessore delle pareti, peso o fragilità. L’unità serve solo a etichettare i risultati; i valori non vengono convertiti.';
+      'Tutti e sei i valori sono obbligatori. Ognuno deve essere un numero positivo fino a 1.000.000.000 con al massimo 3 decimali. Per i decimali usa la virgola, come in 8,5. Non usare separatori delle migliaia: scrivi 1000, non 1.000 o 1 000, e non combinare il punto con la virgola. Gli oggetti sono considerati rigidi e identici, tutti con lo stesso orientamento in una griglia dritta: niente orientamenti misti o inclinati, imbottitura, spessore delle pareti, peso o fragilità. L’unità serve solo a etichettare i risultati; i valori non vengono convertiti.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dati locali e annunci';

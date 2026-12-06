@@ -190,7 +190,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpLimitsContent =>
-      'Los seis valores son obligatorios. Cada uno debe ser un número positivo de hasta 1.000.000.000 con un máximo de 3 decimales. Se suponen artículos rígidos e idénticos, todos en la misma orientación en una cuadrícula recta: no se consideran orientaciones mixtas ni inclinadas, relleno, grosor de las paredes, peso ni fragilidad. La unidad solo etiqueta los resultados; los valores no se convierten.';
+      'Los seis valores son obligatorios. Cada uno debe ser un número positivo de hasta 1.000.000.000 con un máximo de 3 decimales. Para los decimales, usa la coma, como en 8,5. No uses separadores de miles: escribe 1000, no 1.000 ni 1 000, y no combines el punto con la coma. Se suponen artículos rígidos e idénticos, todos en la misma orientación en una cuadrícula recta: no se consideran orientaciones mixtas ni inclinadas, relleno, grosor de las paredes, peso ni fragilidad. La unidad solo etiqueta los resultados; los valores no se convierten.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Datos locales y anuncios';

@@ -190,7 +190,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpLimitsContent =>
-      'Alle zes waarden zijn verplicht. Elke waarde moet een positief getal tot 1.000.000.000 zijn met maximaal 3 decimalen. Voorwerpen gelden als stijf en identiek, allemaal in dezelfde stand in een recht raster: geen gemengde of schuine standen, opvulling, wanddikte, gewicht of breekbaarheid. De eenheid labelt alleen de resultaten; waarden worden niet omgerekend.';
+      'Alle zes waarden zijn verplicht. Elke waarde moet een positief getal tot 1.000.000.000 zijn met maximaal 3 decimalen. Gebruik voor decimalen een komma, zoals in 8,5. Gebruik geen scheidingsteken voor duizendtallen: typ 1000, niet 1.000 of 1 000, en combineer punt en komma niet. Voorwerpen gelden als stijf en identiek, allemaal in dezelfde stand in een recht raster: geen gemengde of schuine standen, opvulling, wanddikte, gewicht of breekbaarheid. De eenheid labelt alleen de resultaten; waarden worden niet omgerekend.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Lokale gegevens & Advertenties';

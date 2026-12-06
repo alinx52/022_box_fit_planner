@@ -190,7 +190,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpLimitsContent =>
-      'Os seis valores são obrigatórios. Cada um deve ser um número positivo de até 1.000.000.000 com no máximo 3 casas decimais. Os itens são considerados rígidos e idênticos, todos na mesma orientação em uma grade reta: sem orientações mistas ou inclinadas, enchimento, espessura das paredes, peso ou fragilidade. A unidade só rotula os resultados; os valores não são convertidos.';
+      'Os seis valores são obrigatórios. Cada um deve ser um número positivo de até 1.000.000.000 com no máximo 3 casas decimais. Use vírgula nas casas decimais, como em 8,5. Não use separador de milhares: escreva 1000, e não 1.000 ou 1 000, e não combine o ponto com a vírgula. Os itens são considerados rígidos e idênticos, todos na mesma orientação em uma grade reta: sem orientações mistas ou inclinadas, enchimento, espessura das paredes, peso ou fragilidade. A unidade só rotula os resultados; os valores não são convertidos.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dados locais e anúncios';
@@ -392,7 +392,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpLimitsContent =>
-      'Os seis valores são obrigatórios. Cada um deve ser um número positivo de até 1.000.000.000 com no máximo 3 casas decimais. Os itens são considerados rígidos e idênticos, todos na mesma orientação em uma grade reta: sem orientações mistas ou inclinadas, enchimento, espessura das paredes, peso ou fragilidade. A unidade só rotula os resultados; os valores não são convertidos.';
+      'Os seis valores são obrigatórios. Cada um deve ser um número positivo de até 1.000.000.000 com no máximo 3 casas decimais. Use vírgula nas casas decimais, como em 8,5. Não use separador de milhar: digite 1000, e não 1.000 ou 1 000, e não combine o ponto com a vírgula. Os itens são considerados rígidos e idênticos, todos na mesma orientação em uma grade reta: sem orientações mistas ou inclinadas, enchimento, espessura das paredes, peso ou fragilidade. A unidade só rotula os resultados; os valores não são convertidos.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dados locais e anúncios';

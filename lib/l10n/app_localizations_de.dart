@@ -190,7 +190,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpLimitsContent =>
-      'Alle sechs Werte sind Pflichtfelder. Jeder muss eine positive Zahl bis 1.000.000.000 mit höchstens 3 Nachkommastellen sein. Gegenstände gelten als starr und gleich groß und liegen alle gleich ausgerichtet in einem geraden Raster: keine gemischten oder schrägen Ausrichtungen, kein Polster, keine Wandstärke, kein Gewicht und keine Zerbrechlichkeit. Die Einheit beschriftet nur die Ergebnisse; Werte werden nicht umgerechnet.';
+      'Alle sechs Werte sind Pflichtfelder. Jeder muss eine positive Zahl bis 1.000.000.000 mit höchstens 3 Nachkommastellen sein. Dezimalstellen werden mit Komma geschrieben, z. B. 8,5. Tausendertrennzeichen sind nicht erlaubt: Geben Sie 1000 ein, nicht 1.000 oder 1 000, und mischen Sie Punkt und Komma nicht. Gegenstände gelten als starr und gleich groß und liegen alle gleich ausgerichtet in einem geraden Raster: keine gemischten oder schrägen Ausrichtungen, kein Polster, keine Wandstärke, kein Gewicht und keine Zerbrechlichkeit. Die Einheit beschriftet nur die Ergebnisse; Werte werden nicht umgerechnet.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Lokale Daten & Werbung';

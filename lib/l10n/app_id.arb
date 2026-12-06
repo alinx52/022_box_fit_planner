@@ -53,7 +53,7 @@
   "helpExampleTitle": "Contoh",
   "helpExampleContent": "Kotak 100 × 60 × 40 cm, barang 30 × 20 × 10 cm.\nSusunan terbaik: 20 × 30 × 10 — Sepanjang sisi panjang: 5, Sepanjang sisi lebar: 2, Lapisan: 4, Total barang: 40. Sisa panjang, lebar, dan tinggi semuanya 0 cm. Orientasi 30 × 20 × 10 hanya memuat 36.",
   "helpLimitsTitle": "Validasi & Batasan",
-  "helpLimitsContent": "Keenam nilai wajib diisi. Setiap nilai harus berupa angka positif hingga 1.000.000.000 dengan paling banyak 3 angka desimal. Barang dianggap kaku dan identik, semuanya dengan orientasi yang sama dalam kisi lurus: tanpa orientasi campuran atau miring, bantalan, ketebalan dinding, berat, atau kerapuhan. Satuan hanya menjadi label hasil; nilai tidak dikonversi.",
+  "helpLimitsContent": "Keenam nilai wajib diisi. Setiap nilai harus berupa angka positif hingga 1.000.000.000 dengan paling banyak 3 angka desimal. Gunakan koma untuk desimal, misalnya 8,5. Jangan memakai pemisah ribuan: ketik 1000, bukan 1.000 atau 1 000, dan jangan mencampur titik dengan koma. Barang dianggap kaku dan identik, semuanya dengan orientasi yang sama dalam kisi lurus: tanpa orientasi campuran atau miring, bantalan, ketebalan dinding, berat, atau kerapuhan. Satuan hanya menjadi label hasil; nilai tidak dikonversi.",
   "helpDataAndPrivacyTitle": "Data Lokal & Iklan",
   "helpDataAndPrivacyContent": "Perhitungan dilakukan di perangkat Anda. Dimensi tidak disimpan atau dikirim dan hilang saat aplikasi ditutup; hanya pilihan bahasa yang disimpan di perangkat. Iklan banner standar tampil di bagian bawah layar dan memerlukan koneksi internet.",
   "adPrivacyOptions": "Opsi privasi iklan",

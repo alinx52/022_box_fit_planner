@@ -102,7 +102,7 @@
   "helpExampleTitle": "Example",
   "helpExampleContent": "Box 100 × 60 × 40 cm, item 30 × 20 × 10 cm.\nBest fit: 20 × 30 × 10 — Across length: 5, Across width: 2, Layers: 4, Total items: 40. Unused length, width and height are all 0 cm. The 30 × 20 × 10 orientation fits only 36.",
   "helpLimitsTitle": "Validation & Limitations",
-  "helpLimitsContent": "All six values are required. Each must be a positive number up to 1,000,000,000 with at most 3 decimal places. Items are treated as rigid and identical, all in one orientation in a straight grid: no mixed or angled placement, padding, wall thickness, weight or fragility. The unit only labels results; values are not converted.",
+  "helpLimitsContent": "All six values are required. Each must be a positive number up to 1,000,000,000 with at most 3 decimal places. For decimals, use a period, as in 8.5. Do not use thousands separators: enter 1000, not 1,000 or 1 000, and do not mix periods and commas. Items are treated as rigid and identical, all in one orientation in a straight grid: no mixed or angled placement, padding, wall thickness, weight or fragility. The unit only labels results; values are not converted.",
   "helpDataAndPrivacyTitle": "Local Data & Ads",
   "helpDataAndPrivacyContent": "Calculations run on your device. Dimensions are not saved or sent and are cleared when you close the app; only your language choice is stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.",
   "adPrivacyOptions": "Ad privacy options",
