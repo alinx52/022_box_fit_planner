@@ -122,7 +122,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return 'Total barang: $count';
   }
 
@@ -162,40 +162,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Menentukan berapa banyak barang persegi panjang yang muat ke dalam kotak dalam berbagai orientasi serta menghitung sisa ruang.';
+      'Menghitung berapa banyak barang persegi panjang yang identik muat di dalam kotak persegi panjang jika semuanya diletakkan dengan arah yang sama dalam kisi lurus. Setiap orientasi 90° barang dicoba lalu diurutkan berdasarkan total barang.';
 
   @override
   String get helpHowToUseTitle => 'Cara Penggunaan';
 
   @override
   String get helpHowToUseContent =>
-      'Masukkan dimensi kotak luar (panjang, lebar, tinggi) dan dimensi barang tunggal, lalu ketuk Hitung muatan.';
+      'Pilih satuan jika perlu, masukkan panjang, lebar, dan tinggi kotak serta barang, lalu ketuk Hitung kapasitas. Gunakan satuan yang sama untuk keenam nilai. Atur ulang menghapus nilai, hasil, dan satuan.';
 
   @override
   String get helpReadingResultsTitle => 'Membaca Hasil';
 
   @override
   String get helpReadingResultsContent =>
-      'Menampilkan total barang yang muat, distribusi per sumbu (panjang × lebar × tinggi), persentase volume (%), dan sisa ruang.';
+      'Hasil orientasi menampilkan setiap orientasi barang yang berbeda sebagai panjang × lebar × tinggi, dengan Susunan terbaik di urutan pertama. Setiap kartu menunjukkan Sepanjang sisi panjang, Sepanjang sisi lebar, Lapisan, Total barang, serta sisa panjang, lebar, dan tinggi di dalam kotak. Jika tidak ada orientasi yang memuat satu barang pun, muncul pemberitahuan bahwa tidak ada yang muat.';
 
   @override
   String get helpExampleTitle => 'Contoh';
 
   @override
   String get helpExampleContent =>
-      'Kotak: 30 x 20 x 10 cm | Barang: 10 x 10 x 5 cm\nHasil: 3 panjang x 2 lebar x 2 tinggi = 12 barang (100% volume terpakai).';
+      'Kotak 100 × 60 × 40 cm, barang 30 × 20 × 10 cm.\nSusunan terbaik: 20 × 30 × 10 — Sepanjang sisi panjang: 5, Sepanjang sisi lebar: 2, Lapisan: 4, Total barang: 40. Sisa panjang, lebar, dan tinggi semuanya 0 cm. Orientasi 30 × 20 × 10 hanya memuat 36.';
 
   @override
   String get helpLimitsTitle => 'Validasi & Batasan';
 
   @override
   String get helpLimitsContent =>
-      'Kalkulasi geometris ortogonal saja. Tidak memperhitungkan batas berat, kerapuhan, bantalan pelindung, atau deformasi.';
+      'Keenam nilai wajib diisi. Setiap nilai harus berupa angka positif hingga 1.000.000.000 dengan paling banyak 3 angka desimal. Barang dianggap kaku dan identik, semuanya dengan orientasi yang sama dalam kisi lurus: tanpa orientasi campuran atau miring, bantalan, ketebalan dinding, berat, atau kerapuhan. Satuan hanya menjadi label hasil; nilai tidak dikonversi.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Data Lokal & Iklan';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Semua dimensi dihitung secara lokal di perangkat tanpa internet. Spanduk standar AdMob ditampilkan di bawah.';
+      'Perhitungan dilakukan di perangkat Anda. Dimensi tidak disimpan atau dikirim dan hilang saat aplikasi ditutup; hanya pilihan bahasa yang disimpan di perangkat. Iklan banner standar tampil di bagian bawah layar dan memerlukan koneksi internet.';
+
+  @override
+  String get adPrivacyOptions => 'Opsi privasi iklan';
+
+  @override
+  String get adPrivacyError => 'Opsi privasi tidak tersedia. Coba lagi nanti.';
 }

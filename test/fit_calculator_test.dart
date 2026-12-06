@@ -9,7 +9,9 @@ void main() {
         const Dimensions(100, 60, 40),
         const Dimensions(30, 20, 10),
       );
-      final tied = tiedResults.where((result) => result.total == 36).toList();
+      final tied = tiedResults
+          .where((result) => result.total == BigInt.from(36))
+          .toList();
       expect(
         tied.map((result) => result.evaluationIndex),
         orderedEquals([0, 1]),
@@ -33,7 +35,7 @@ void main() {
       const Dimensions(10, 10, 10),
     );
     expect(results, hasLength(1));
-    expect(results.single.total, 1);
+    expect(results.single.total, BigInt.from(1));
   });
 
   test('decimal floor division is exact to the supported precision', () {
@@ -41,7 +43,17 @@ void main() {
       const Dimensions(0.3, 0.3, 0.3),
       const Dimensions(0.1, 0.1, 0.1),
     );
-    expect(results.single.total, 27);
+    expect(results.single.total, BigInt.from(27));
     expect(results.single.unusedLength, 0);
+  });
+
+  test('total stays exact beyond 64-bit range at maximum inputs', () {
+    final results = calculateFits(
+      const Dimensions(1000000000, 1000000000, 1000000000),
+      const Dimensions(0.001, 0.001, 0.001),
+    );
+    final expected = BigInt.from(10).pow(36);
+    expect(results.first.total, expected);
+    expect(results.every((result) => result.total > BigInt.zero), isTrue);
   });
 }

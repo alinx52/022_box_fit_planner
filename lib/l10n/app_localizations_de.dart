@@ -122,7 +122,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return 'Gegenstände gesamt: $count';
   }
 
@@ -162,40 +162,47 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Berechnet offline, wie viele quaderförmige Gegenstände in einen Behälter passen, inklusive Ausrichtung und Restvolumen.';
+      'Berechnet, wie viele gleiche quaderförmige Gegenstände in einen quaderförmigen Karton passen, wenn alle gleich ausgerichtet in einem geraden Raster liegen. Jede 90°-Ausrichtung des Gegenstands wird geprüft und nach der Gesamtzahl sortiert.';
 
   @override
   String get helpHowToUseTitle => 'Bedienung';
 
   @override
   String get helpHowToUseContent =>
-      'Geben Sie Außenmaße (L, B, H) und Artikelmaße (L, B, H) ein und tippen Sie auf Berechnung starten.';
+      'Wählen Sie bei Bedarf eine Einheit, geben Sie Länge, Breite und Höhe des Kartons und des Gegenstands ein und tippen Sie auf Passform berechnen. Verwenden Sie für alle sechs Werte dieselbe Einheit. Zurücksetzen löscht Werte, Ergebnisse und Einheit.';
 
   @override
   String get helpReadingResultsTitle => 'Ergebnisse verstehen';
 
   @override
   String get helpReadingResultsContent =>
-      'Zeigt Gesamtanzahl der Gegenstände, Verteilung pro Achse (L × B × H), Volumenausnutzung (%) und verbleibenden Raum.';
+      'Ergebnisse nach Ausrichtung zeigt jede unterschiedliche Ausrichtung als Länge × Breite × Höhe, die Beste Passform zuerst. Jede Karte nennt Entlang der Länge, Entlang der Breite, Lagen, Gegenstände gesamt sowie die ungenutzte Länge, Breite und Höhe im Karton. Passt in keiner Ausrichtung auch nur ein Gegenstand, erscheint ein entsprechender Hinweis.';
 
   @override
   String get helpExampleTitle => 'Beispiel';
 
   @override
   String get helpExampleContent =>
-      'Karton: 30 x 20 x 10 cm | Artikel: 10 x 10 x 5 cm\nErgebnis: 3 Länge x 2 Breite x 2 Höhe = 12 Artikel (100% Volumen, 0 cm Rest).';
+      'Karton 100 × 60 × 40 cm, Gegenstand 30 × 20 × 10 cm.\nBeste Passform: 20 × 30 × 10 — Entlang der Länge: 5, Entlang der Breite: 2, Lagen: 4, Gegenstände gesamt: 40. Ungenutzte Länge, Breite und Höhe betragen jeweils 0 cm. Die Ausrichtung 30 × 20 × 10 fasst nur 36.';
 
   @override
   String get helpLimitsTitle => 'Validierung & Grenzen';
 
   @override
   String get helpLimitsContent =>
-      'Reine geometrische orthogonale Packberechnung. Berücksichtigt kein Maximalgewicht, Polstermaterial oder Verformungen.';
+      'Alle sechs Werte sind Pflichtfelder. Jeder muss eine positive Zahl bis 1.000.000.000 mit höchstens 3 Nachkommastellen sein. Gegenstände gelten als starr und gleich groß und liegen alle gleich ausgerichtet in einem geraden Raster: keine gemischten oder schrägen Ausrichtungen, kein Polster, keine Wandstärke, kein Gewicht und keine Zerbrechlichkeit. Die Einheit beschriftet nur die Ergebnisse; Werte werden nicht umgerechnet.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Lokale Daten & Werbung';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Alle Maße werden ohne Internetverbindung auf dem Gerät berechnet. Unten wird ein standardmäßiges AdMob-Banner angezeigt.';
+      'Die Berechnung erfolgt auf Ihrem Gerät. Maße werden weder gespeichert noch gesendet und beim Schließen der App verworfen; nur die gewählte Sprache wird auf dem Gerät gespeichert. Unten auf dem Bildschirm erscheint ein Standard-Werbebanner, das eine Internetverbindung benötigt.';
+
+  @override
+  String get adPrivacyOptions => 'Datenschutz für Werbung';
+
+  @override
+  String get adPrivacyError =>
+      'Datenschutzoptionen sind nicht verfügbar. Bitte später erneut versuchen.';
 }

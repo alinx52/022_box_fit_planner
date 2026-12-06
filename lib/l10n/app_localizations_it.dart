@@ -122,7 +122,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return 'Oggetti totali: $count';
   }
 
@@ -162,40 +162,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Determina quanti oggetti rettangolari identici possono entrare in una scatola secondo gli orientamenti e calcola il volume residuo.';
+      'Calcola quanti oggetti rettangolari identici entrano in una scatola rettangolare quando sono tutti orientati allo stesso modo in una griglia allineata. Prova ogni orientamento a 90° dell’oggetto e li ordina per numero totale di oggetti.';
 
   @override
   String get helpHowToUseTitle => 'Come usare';
 
   @override
   String get helpHowToUseContent =>
-      'Inserisci le dimensioni della scatola esterna (L, P, A) e del singolo oggetto (L, P, A), quindi tocca Calcola imballaggio.';
+      'Se vuoi, scegli un’unità, inserisci lunghezza, larghezza e altezza della scatola e dell’oggetto, poi tocca Calcola capienza. Usa la stessa unità per tutti e sei i valori. Reimposta cancella valori, risultati e unità.';
 
   @override
   String get helpReadingResultsTitle => 'Lettura dei risultati';
 
   @override
   String get helpReadingResultsContent =>
-      'Mostra il totale degli oggetti contenuti, la disposizione per asse (L × P × A), la percentuale di volume utile (%) e lo spazio residuo.';
+      'Risultati per orientamento elenca ogni orientamento distinto dell’oggetto come lunghezza × larghezza × altezza, con la Migliore disposizione per prima. Ogni scheda mostra Lungo la lunghezza, Lungo la larghezza, Strati, Oggetti totali e la lunghezza, la larghezza e l’altezza inutilizzate nella scatola. Se nessun orientamento contiene nemmeno un oggetto, compare un avviso che non entra nulla.';
 
   @override
   String get helpExampleTitle => 'Esempio';
 
   @override
   String get helpExampleContent =>
-      'Scatola: 30 x 20 x 10 cm | Oggetto: 10 x 10 x 5 cm\nRisultato: 3 lungh. x 2 largh. x 2 alt. = 12 oggetti (100% volume, 0 cm residui).';
+      'Scatola 100 × 60 × 40 cm, oggetto 30 × 20 × 10 cm.\nMigliore disposizione: 20 × 30 × 10 — Lungo la lunghezza: 5, Lungo la larghezza: 2, Strati: 4, Oggetti totali: 40. Lunghezza, larghezza e altezza inutilizzate: 0 cm. L’orientamento 30 × 20 × 10 ne contiene solo 36.';
 
   @override
   String get helpLimitsTitle => 'Validazione e limitazioni';
 
   @override
   String get helpLimitsContent =>
-      'Calcolo geometrico ortogonale. Non considera limiti di peso, fragilità, imbottiture protettive o deformazioni.';
+      'Tutti e sei i valori sono obbligatori. Ognuno deve essere un numero positivo fino a 1.000.000.000 con al massimo 3 decimali. Gli oggetti sono considerati rigidi e identici, tutti con lo stesso orientamento in una griglia dritta: niente orientamenti misti o inclinati, imbottitura, spessore delle pareti, peso o fragilità. L’unità serve solo a etichettare i risultati; i valori non vengono convertiti.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dati locali e annunci';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Tutte le dimensioni sono elaborate sul dispositivo senza connessione internet. È mostrato un banner AdMob standard.';
+      'I calcoli avvengono sul dispositivo. Le dimensioni non vengono salvate né inviate e si cancellano alla chiusura dell’app; sul dispositivo viene salvata solo la lingua scelta. In fondo allo schermo compare un banner pubblicitario standard che richiede una connessione a Internet.';
+
+  @override
+  String get adPrivacyOptions => 'Privacy degli annunci';
+
+  @override
+  String get adPrivacyError =>
+      'Le opzioni sulla privacy non sono disponibili. Riprova più tardi.';
 }

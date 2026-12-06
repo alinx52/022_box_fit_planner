@@ -121,10 +121,18 @@ void main() {
     ];
     final scrollableFinder = find.byType(Scrollable).first;
     for (final (value, message) in cases) {
-      await tester.scrollUntilVisible(input, -300, scrollable: scrollableFinder);
+      await tester.scrollUntilVisible(
+        input,
+        -300,
+        scrollable: scrollableFinder,
+      );
       await tester.enterText(input, value);
       await calculate(tester);
-      await tester.scrollUntilVisible(input, -300, scrollable: scrollableFinder);
+      await tester.scrollUntilVisible(
+        input,
+        -300,
+        scrollable: scrollableFinder,
+      );
       expect(find.text(message), findsOneWidget);
       final preservedResult = find.byKey(const ValueKey('best-orientation'));
       await tester.scrollUntilVisible(
@@ -160,5 +168,37 @@ void main() {
       find.byKey(const ValueKey('boxLength')),
     );
     expect(boxLength.controller!.text, '100');
+  });
+
+  testWidgets('Arabic keeps technical dimension values left-to-right', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await enterDimensions(tester, ['100', '60', '40', '30', '20', '10']);
+    await calculate(tester);
+    await chooseLocale(tester, 'ar');
+
+    for (final key in [
+      'boxLength',
+      'boxWidth',
+      'boxHeight',
+      'itemLength',
+      'itemWidth',
+      'itemHeight',
+    ]) {
+      final field = tester.widget<TextField>(find.byKey(ValueKey(key)));
+      expect(field.textDirection, TextDirection.ltr, reason: key);
+      expect(field.textAlign, TextAlign.right, reason: key);
+    }
+    final orientation = tester.widget<Text>(
+      find.byKey(const ValueKey('best-orientation')),
+    );
+    expect(orientation.data, '20 × 30 × 10');
+    expect(orientation.textDirection, TextDirection.ltr);
+    expect(
+      find.text('الطول غير المستخدم: \u20660 cm\u2069'),
+      findsWidgets,
+      reason: 'value and unit are isolated inside the RTL sentence',
+    );
   });
 }

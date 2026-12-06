@@ -122,7 +122,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return 'Total d’articles : $count';
   }
 
@@ -162,40 +162,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Détermine combien d\'objets rectangulaires identiques rentrent dans un conteneur selon les orientations et calcule le volume restant.';
+      'Calcule combien d’articles rectangulaires identiques tiennent dans une boîte rectangulaire lorsque tous sont posés dans le même sens selon une grille alignée. L’app teste chaque orientation à 90° de l’article et les classe par total d’articles.';
 
   @override
   String get helpHowToUseTitle => 'Mode d\'emploi';
 
   @override
   String get helpHowToUseContent =>
-      'Saisissez les dimensions de la boîte (L, l, H) et celles de l\'objet individuel (L, l, H), puis appuyez sur Calculer.';
+      'Choisissez une unité si besoin, saisissez la longueur, la largeur et la hauteur de la boîte puis de l’article, et touchez Calculer la capacité. Utilisez la même unité pour les six valeurs. Réinitialiser efface les valeurs, les résultats et l’unité.';
 
   @override
   String get helpReadingResultsTitle => 'Lecture des résultats';
 
   @override
   String get helpReadingResultsContent =>
-      'Affiche le total d\'objets, la répartition par axe (L × l × H), le pourcentage d\'utilisation du volume (%) et l\'espace restant.';
+      'Résultats par orientation liste chaque orientation distincte de l’article sous la forme longueur × largeur × hauteur, le Meilleur ajustement en premier. Chaque carte indique Sur la longueur, Sur la largeur, Couches, Total d’articles ainsi que la longueur, la largeur et la hauteur inutilisées dans la boîte. Si aucune orientation ne permet de placer un seul article, un avis indique que rien ne tient.';
 
   @override
   String get helpExampleTitle => 'Exemple';
 
   @override
   String get helpExampleContent =>
-      'Boîte : 30 x 20 x 10 cm | Objet : 10 x 10 x 5 cm\nRésultat : 3 (L) x 2 (l) x 2 (H) = 12 objets au total (100% de volume, 0 cm restant).';
+      'Boîte 100 × 60 × 40 cm, article 30 × 20 × 10 cm.\nMeilleur ajustement : 20 × 30 × 10 — Sur la longueur : 5, Sur la largeur : 2, Couches : 4, Total d’articles : 40. Longueur, largeur et hauteur inutilisées : 0 cm. L’orientation 30 × 20 × 10 n’en place que 36.';
 
   @override
   String get helpLimitsTitle => 'Validations et limites';
 
   @override
   String get helpLimitsContent =>
-      'Calcul géométrique orthogonal simple. Ne prend pas en compte le poids maximal, la fragilité ou les calages de protection.';
+      'Les six valeurs sont obligatoires. Chacune doit être un nombre positif d’au plus 1 000 000 000, avec 3 décimales au maximum. Les articles sont supposés rigides et identiques, tous orientés de la même façon dans une grille droite : pas d’orientations mixtes ou inclinées, de calage, d’épaisseur de paroi, de poids ni de fragilité. L’unité sert uniquement à étiqueter les résultats ; les valeurs ne sont pas converties.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Données locales et publicités';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Tous les calculs sont effectués localement sur l\'appareil sans internet. Une bannière standard AdMob est affichée en bas.';
+      'Les calculs sont effectués sur votre appareil. Les dimensions ne sont ni enregistrées ni envoyées et disparaissent à la fermeture de l’app ; seule la langue choisie est stockée sur l’appareil. Une bannière publicitaire standard s’affiche en bas de l’écran et nécessite une connexion Internet.';
+
+  @override
+  String get adPrivacyOptions => 'Confidentialité des publicités';
+
+  @override
+  String get adPrivacyError =>
+      'Les options de confidentialité sont indisponibles. Réessayez plus tard.';
 }

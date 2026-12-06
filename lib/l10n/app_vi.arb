@@ -45,15 +45,17 @@
   "helpTooltip": "Trợ giúp & Hướng dẫn",
   "helpTitle": "Hướng dẫn lập kế hoạch đóng hộp",
   "helpProblemSolvedTitle": "Vấn đề giải quyết",
-  "helpProblemSolvedContent": "Xác định số lượng vật phẩm hình chữ nhật giống hệt nhau vừa vặn trong hộp theo các hướng và tính thể tích còn lại.",
+  "helpProblemSolvedContent": "Tính số vật phẩm hình hộp giống nhau xếp vừa trong một hộp hình hộp khi tất cả được đặt cùng một hướng theo lưới thẳng hàng. Ứng dụng thử mọi hướng xoay 90° của vật phẩm và sắp xếp theo tổng vật phẩm.",
   "helpHowToUseTitle": "Cách sử dụng",
-  "helpHowToUseContent": "Nhập kích thước hộp bên ngoài (dài, rộng, cao) và kích thước vật phẩm đơn lẻ (dài, rộng, cao), sau đó nhấn Tính toán.",
+  "helpHowToUseContent": "Chọn đơn vị nếu muốn, nhập chiều dài, chiều rộng, chiều cao của hộp và của vật phẩm, rồi nhấn Tính sức chứa. Dùng cùng một đơn vị cho cả sáu giá trị. Đặt lại sẽ xóa giá trị, kết quả và đơn vị.",
   "helpReadingResultsTitle": "Đọc kết quả",
-  "helpReadingResultsContent": "Hiển thị tổng số vật phẩm xếp được, phân bố theo từng trục (dài × rộng × cao), tỷ lệ sử dụng thể tích (%) và không gian thừa.",
+  "helpReadingResultsContent": "Kết quả theo hướng liệt kê từng hướng khác nhau của vật phẩm dưới dạng dài × rộng × cao, Cách xếp tốt nhất đứng đầu. Mỗi thẻ cho biết Theo chiều dài, Theo chiều rộng, Số lớp, Tổng vật phẩm cùng chiều dài, chiều rộng và chiều cao còn lại trong hộp. Nếu không hướng nào chứa được dù chỉ một vật phẩm, sẽ có thông báo không có vật phẩm nào vừa.",
   "helpExampleTitle": "Ví dụ",
-  "helpExampleContent": "Hộp: 30 x 20 x 10 cm | Vật phẩm: 10 x 10 x 5 cm\nKết quả: 3 dài x 2 rộng x 2 cao = tổng 12 vật phẩm (sử dụng 100% thể tích).",
+  "helpExampleContent": "Hộp 100 × 60 × 40 cm, vật phẩm 30 × 20 × 10 cm.\nCách xếp tốt nhất: 20 × 30 × 10 — Theo chiều dài: 5, Theo chiều rộng: 2, Số lớp: 4, Tổng vật phẩm: 40. Chiều dài, chiều rộng và chiều cao còn lại đều là 0 cm. Hướng 30 × 20 × 10 chỉ chứa được 36.",
   "helpLimitsTitle": "Xác thực & Giới hạn",
-  "helpLimitsContent": "Tính toán hình học đơn giản. Không tính đến giới hạn trọng lượng, độ dễ vỡ, đệm lót bảo vệ hoặc biến dạng.",
+  "helpLimitsContent": "Cả sáu giá trị đều bắt buộc. Mỗi giá trị phải là số dương không quá 1.000.000.000, tối đa 3 chữ số thập phân. Vật phẩm được coi là cứng và giống hệt nhau, tất cả cùng một hướng trong lưới thẳng: không tính hướng trộn lẫn hoặc đặt nghiêng, vật liệu đệm, độ dày thành hộp, trọng lượng hay độ dễ vỡ. Đơn vị chỉ dùng để ghi nhãn kết quả; giá trị không được quy đổi.",
   "helpDataAndPrivacyTitle": "Dữ liệu cục bộ & Quảng cáo",
-  "helpDataAndPrivacyContent": "Tất cả các kích thước được tính toán cục bộ mà không cần internet. Biểu ngữ AdMob hiển thị ở dưới cùng."
+  "helpDataAndPrivacyContent": "Việc tính toán diễn ra trên thiết bị của bạn. Kích thước không được lưu hay gửi đi và sẽ mất khi đóng ứng dụng; chỉ ngôn ngữ bạn chọn được lưu trên thiết bị. Một quảng cáo biểu ngữ tiêu chuẩn hiển thị ở cuối màn hình và cần kết nối internet.",
+  "adPrivacyOptions": "Tùy chọn quyền riêng tư quảng cáo",
+  "adPrivacyError": "Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau."
 }

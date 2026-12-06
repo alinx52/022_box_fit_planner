@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Total items: {count}'**
-  String totalItems(int count);
+  String totalItems(String count);
 
   /// No description provided for @unusedLength.
   ///
@@ -400,7 +400,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpProblemSolvedContent.
   ///
   /// In en, this message translates to:
-  /// **'Determines how many identical rectangular items fit into an outer rectangular container across orthogonal orientations and calculates leftover volume offline.'**
+  /// **'Finds how many identical rectangular items fit inside a rectangular box when all items face the same way in one aligned grid. It tries every 90° orientation of the item and ranks them by total items.'**
   String get helpProblemSolvedContent;
 
   /// No description provided for @helpHowToUseTitle.
@@ -412,7 +412,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpHowToUseContent.
   ///
   /// In en, this message translates to:
-  /// **'Enter outer box dimensions (length, width, height) and single item dimensions (length, width, height), then tap Calculate fit.'**
+  /// **'Optionally choose a unit, enter the box length, width and height and the item length, width and height, then tap Calculate fit. Use the same unit for all six values. Reset clears the values, results and unit.'**
   String get helpHowToUseContent;
 
   /// No description provided for @helpReadingResultsTitle.
@@ -424,7 +424,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpReadingResultsContent.
   ///
   /// In en, this message translates to:
-  /// **'Displays total items accommodated, items per axis (length × width × height), volume utilization percentage (%), and leftover container space.'**
+  /// **'Orientation results lists each distinct item orientation as length × width × height, with Best fit first. Each card shows Across length, Across width, Layers, Total items and the unused length, width and height left in the box. If no orientation fits even one item, a nothing-fits notice appears.'**
   String get helpReadingResultsContent;
 
   /// No description provided for @helpExampleTitle.
@@ -436,7 +436,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpExampleContent.
   ///
   /// In en, this message translates to:
-  /// **'Box: 30 x 20 x 10 cm | Item: 10 x 10 x 5 cm\nResult: 3 length x 2 width x 2 height = 12 items total (100% volume used, 0 cm leftover).'**
+  /// **'Box 100 × 60 × 40 cm, item 30 × 20 × 10 cm.\nBest fit: 20 × 30 × 10 — Across length: 5, Across width: 2, Layers: 4, Total items: 40. Unused length, width and height are all 0 cm. The 30 × 20 × 10 orientation fits only 36.'**
   String get helpExampleContent;
 
   /// No description provided for @helpLimitsTitle.
@@ -448,7 +448,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpLimitsContent.
   ///
   /// In en, this message translates to:
-  /// **'Geometric orthogonal packing calculation. Does not account for weight limits, fragility, deformation, padding, or complex mixed-orientation nesting.'**
+  /// **'All six values are required. Each must be a positive number up to 1,000,000,000 with at most 3 decimal places. Items are treated as rigid and identical, all in one orientation in a straight grid: no mixed or angled placement, padding, wall thickness, weight or fragility. The unit only labels results; values are not converted.'**
   String get helpLimitsContent;
 
   /// No description provided for @helpDataAndPrivacyTitle.
@@ -460,8 +460,20 @@ abstract class AppLocalizations {
   /// No description provided for @helpDataAndPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'All dimensions are computed strictly on-device without internet transmission. A standard AdMob banner is displayed below.'**
+  /// **'Calculations run on your device. Dimensions are not saved or sent and are cleared when you close the app; only your language choice is stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.'**
   String get helpDataAndPrivacyContent;
+
+  /// No description provided for @adPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy options'**
+  String get adPrivacyOptions;
+
+  /// No description provided for @adPrivacyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy options are unavailable. Please try again later.'**
+  String get adPrivacyError;
 }
 
 class _AppLocalizationsDelegate

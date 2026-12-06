@@ -45,15 +45,17 @@
   "helpTooltip": "Hulp en gids",
   "helpTitle": "Gids voor doospakking",
   "helpProblemSolvedTitle": "Opgelost probleem",
-  "helpProblemSolvedContent": "Berekent hoeveel identieke rechthoekige artikelen in een doos passen per oriëntatie en berekent het overgebleven volume.",
+  "helpProblemSolvedContent": "Berekent hoeveel identieke rechthoekige voorwerpen in een rechthoekige doos passen als ze allemaal in dezelfde stand in een recht raster liggen. Elke stand van het voorwerp onder 90° wordt geprobeerd en gerangschikt op totaal aantal voorwerpen.",
   "helpHowToUseTitle": "Gebruiksaanwijzing",
-  "helpHowToUseContent": "Voer doosafmetingen (L, B, H) en artikelafmetingen (L, B, H) in en tik op Berekenen.",
+  "helpHowToUseContent": "Kies eventueel een eenheid, vul lengte, breedte en hoogte van de doos en van het voorwerp in en tik op Pasvorm berekenen. Gebruik voor alle zes waarden dezelfde eenheid. Opnieuw instellen wist waarden, resultaten en eenheid.",
   "helpReadingResultsTitle": "Resultaten aflezen",
-  "helpReadingResultsContent": "Toont totale artikelen, verdeling per as (L × B × H), volume-benuttingspercentage (%) en resterende doosruimte.",
+  "helpReadingResultsContent": "Resultaten per stand toont elke afzonderlijke stand van het voorwerp als lengte × breedte × hoogte, met de Beste pasvorm bovenaan. Elke kaart toont Over de lengte, Over de breedte, Lagen, Totaal voorwerpen en de ongebruikte lengte, breedte en hoogte in de doos. Past in geen enkele stand ook maar één voorwerp, dan verschijnt een melding dat er niets past.",
   "helpExampleTitle": "Voorbeeld",
-  "helpExampleContent": "Doos: 30 x 20 x 10 cm | Artikel: 10 x 10 x 5 cm\nResultaat: 3 lengte x 2 breedte x 2 hoogte = 12 artikelen (100% volume, 0 cm rest).",
+  "helpExampleContent": "Doos 100 × 60 × 40 cm, voorwerp 30 × 20 × 10 cm.\nBeste pasvorm: 20 × 30 × 10 — Over de lengte: 5, Over de breedte: 2, Lagen: 4, Totaal voorwerpen: 40. Ongebruikte lengte, breedte en hoogte zijn allemaal 0 cm. In de stand 30 × 20 × 10 passen er maar 36.",
   "helpLimitsTitle": "Validatie & Beperkingen",
-  "helpLimitsContent": "Geometrische orthogonale pakberekening. Houdt geen rekening met gewichtslimieten, breekbaarheid of opvulmateriaal.",
+  "helpLimitsContent": "Alle zes waarden zijn verplicht. Elke waarde moet een positief getal tot 1.000.000.000 zijn met maximaal 3 decimalen. Voorwerpen gelden als stijf en identiek, allemaal in dezelfde stand in een recht raster: geen gemengde of schuine standen, opvulling, wanddikte, gewicht of breekbaarheid. De eenheid labelt alleen de resultaten; waarden worden niet omgerekend.",
   "helpDataAndPrivacyTitle": "Lokale gegevens & Advertenties",
-  "helpDataAndPrivacyContent": "Alle afmetingen worden lokaal berekend zonder internetverbinding. Onderaan staat een standaard AdMob-banner."
+  "helpDataAndPrivacyContent": "Berekeningen gebeuren op je apparaat. Afmetingen worden niet opgeslagen of verzonden en verdwijnen als je de app sluit; alleen je taalkeuze wordt op het apparaat bewaard. Onderaan het scherm staat een standaard banneradvertentie die een internetverbinding nodig heeft.",
+  "adPrivacyOptions": "Privacyopties voor advertenties",
+  "adPrivacyError": "De privacyopties zijn niet beschikbaar. Probeer het later opnieuw."
 }

@@ -45,15 +45,17 @@
   "helpTooltip": "說明與指南",
   "helpTitle": "裝箱收納規劃指南",
   "helpProblemSolvedTitle": "解決的問題",
-  "helpProblemSolvedContent": "離線計算在長方體外箱中以不同正交旋轉方向可容納相同物品的最大數量、行/列/層排列及剩餘空間。",
+  "helpProblemSolvedContent": "當所有物品朝同一方向排成整齊網格時，計算尺寸相同的長方體物品能裝入長方體箱子多少件。應用程式會比較物品每種 90° 擺放方向，並依物品總數排序。",
   "helpHowToUseTitle": "使用方法",
-  "helpHowToUseContent": "輸入外箱尺寸（長、寬、高）和單件物品尺寸（長、寬、高），接著點擊「計算裝載」。",
+  "helpHowToUseContent": "可先選擇單位，接著輸入箱子的長度、寬度、高度和物品的長度、寬度、高度，再點按「計算裝入數量」。六個數值請使用同一單位。「重設」會清除數值和結果，並恢復預設單位。",
   "helpReadingResultsTitle": "查看結果",
-  "helpReadingResultsContent": "顯示可容納物品總數、各軸向排列數量（長 × 寬 × 高）、體積利用率（%）以及箱內剩餘空間。",
+  "helpReadingResultsContent": "「方向結果」以 長 × 寬 × 高 的形式列出每種不同的物品方向，「最佳方案」排在最前。每張卡片顯示沿長度、沿寬度、層數、物品總數，以及箱內剩餘長度、寬度和高度。如果任何方向都放不下一件物品，會顯示無法放入的提示。",
   "helpExampleTitle": "範例",
-  "helpExampleContent": "外箱: 30 x 20 x 10 cm | 物品: 10 x 10 x 5 cm\n結果: 長3個 x 寬2個 x 高2個 = 共裝載12件 (體積利用率 100%，餘量 0 cm)。",
+  "helpExampleContent": "箱子 100 × 60 × 40 cm，物品 30 × 20 × 10 cm。\n最佳方案：20 × 30 × 10 — 沿長度: 5，沿寬度: 2，層數: 4，物品總數: 40。剩餘長度、寬度和高度皆為 0 cm。30 × 20 × 10 方向只能裝入 36 件。",
   "helpLimitsTitle": "驗證與限制",
-  "helpLimitsContent": "純幾何正交排列演算法。不考慮箱體承重極限、防震緩衝包材厚度、物品受壓形變或非正交混裝。",
+  "helpLimitsContent": "六個數值皆為必填，每個都必須是不超過 1,000,000,000 的正數，最多 3 位小數。假設物品堅固、尺寸相同，並以同一方向排成整齊網格；不考慮混合方向、斜放、緩衝材料、箱壁厚度、重量或易碎性。單位僅用於標示結果，不會換算數值。",
   "helpDataAndPrivacyTitle": "本機資料與廣告",
-  "helpDataAndPrivacyContent": "所有尺寸計算均在裝置本機離線執行，無網路傳輸。螢幕底部顯示標準Google AdMob橫幅廣告。"
+  "helpDataAndPrivacyContent": "計算在裝置上完成。輸入的尺寸不會被儲存或傳送，關閉應用程式後即清除；裝置上只儲存您選擇的語言。畫面底部會顯示標準橫幅廣告，載入廣告需要網路連線。",
+  "adPrivacyOptions": "廣告隱私選項",
+  "adPrivacyError": "暫時無法開啟隱私選項，請稍後再試。"
 }

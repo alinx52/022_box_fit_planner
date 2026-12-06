@@ -121,7 +121,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return '物品总数: $count';
   }
 
@@ -161,41 +161,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      '离线计算在长方体外箱中以不同正交旋转方向能够容纳的相同物品的最大数量、行/列/层排列及剩余空间。';
+      '当所有物品朝同一方向排成整齐网格时，计算尺寸相同的长方体物品能装入长方体箱子多少件。应用会比较物品每种 90° 摆放方向，并按物品总数排序。';
 
   @override
   String get helpHowToUseTitle => '使用方法';
 
   @override
-  String get helpHowToUseContent => '输入外箱尺寸（长、宽、高）和单件物品尺寸（长、宽、高），然后点击“计算装载”。';
+  String get helpHowToUseContent =>
+      '可先选择单位，然后输入箱子的长度、宽度、高度和物品的长度、宽度、高度，再点按“计算装入数量”。六个数值请使用同一单位。“重置”会清除数值和结果，并恢复默认单位。';
 
   @override
   String get helpReadingResultsTitle => '查看结果';
 
   @override
   String get helpReadingResultsContent =>
-      '显示可容纳的物品总数、各轴向排列数量（长 × 宽 × 高）、体积利用率（%）以及箱内剩余空间。';
+      '“方向结果”以 长 × 宽 × 高 的形式列出每种不同的物品方向，“最佳方案”排在最前。每张卡片显示沿长度、沿宽度、层数、物品总数，以及箱内剩余长度、宽度和高度。如果任何方向都放不下一件物品，会显示无法放入的提示。';
 
   @override
   String get helpExampleTitle => '示例';
 
   @override
   String get helpExampleContent =>
-      '外箱: 30 x 20 x 10 cm | 物品: 10 x 10 x 5 cm\n结果: 长3个 x 宽2个 x 高2个 = 共装载12件 (体积利用率 100%，余量 0 cm)。';
+      '箱子 100 × 60 × 40 cm，物品 30 × 20 × 10 cm。\n最佳方案：20 × 30 × 10 — 沿长度: 5，沿宽度: 2，层数: 4，物品总数: 40。剩余长度、宽度和高度均为 0 cm。30 × 20 × 10 方向只能装入 36 件。';
 
   @override
   String get helpLimitsTitle => '验证与限制';
 
   @override
   String get helpLimitsContent =>
-      '纯几何正交规则排布算法。不计算箱体承重极限、易碎品防震气泡膜厚度、物品挤压形变或混合异形混装。';
+      '六个数值均为必填，每个都必须是不超过 1,000,000,000 的正数，最多 3 位小数。假设物品坚固、尺寸相同，并以同一方向排成整齐网格；不考虑混合方向、斜放、缓冲材料、箱壁厚度、重量或易碎性。单位仅用于标注结果，不会换算数值。';
 
   @override
   String get helpDataAndPrivacyTitle => '本地数据与广告';
 
   @override
   String get helpDataAndPrivacyContent =>
-      '所有尺寸计算均在设备本地离线执行，无网络传输。屏幕底部展示标准Google AdMob横幅广告。';
+      '计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言。屏幕底部会显示标准横幅广告，加载广告需要联网。';
+
+  @override
+  String get adPrivacyOptions => '广告隐私选项';
+
+  @override
+  String get adPrivacyError => '暂时无法打开隐私选项，请稍后重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -314,7 +321,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return '物品总数: $count';
   }
 
@@ -354,41 +361,48 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get helpProblemSolvedContent =>
-      '离线计算在长方体外箱中以不同正交旋转方向能够容纳的相同物品的最大数量、行/列/层排列及剩余空间。';
+      '当所有物品朝同一方向排成整齐网格时，计算尺寸相同的长方体物品能装入长方体箱子多少件。应用会比较物品每种 90° 摆放方向，并按物品总数排序。';
 
   @override
   String get helpHowToUseTitle => '使用方法';
 
   @override
-  String get helpHowToUseContent => '输入外箱尺寸（长、宽、高）和单件物品尺寸（长、宽、高），然后点击“计算装载”。';
+  String get helpHowToUseContent =>
+      '可先选择单位，然后输入箱子的长度、宽度、高度和物品的长度、宽度、高度，再点按“计算装入数量”。六个数值请使用同一单位。“重置”会清除数值和结果，并恢复默认单位。';
 
   @override
   String get helpReadingResultsTitle => '查看结果';
 
   @override
   String get helpReadingResultsContent =>
-      '显示可容纳的物品总数、各轴向排列数量（长 × 宽 × 高）、体积利用率（%）以及箱内剩余空间。';
+      '“方向结果”以 长 × 宽 × 高 的形式列出每种不同的物品方向，“最佳方案”排在最前。每张卡片显示沿长度、沿宽度、层数、物品总数，以及箱内剩余长度、宽度和高度。如果任何方向都放不下一件物品，会显示无法放入的提示。';
 
   @override
   String get helpExampleTitle => '示例';
 
   @override
   String get helpExampleContent =>
-      '外箱: 30 x 20 x 10 cm | 物品: 10 x 10 x 5 cm\n结果: 长3个 x 宽2个 x 高2个 = 共装载12件 (体积利用率 100%，余量 0 cm)。';
+      '箱子 100 × 60 × 40 cm，物品 30 × 20 × 10 cm。\n最佳方案：20 × 30 × 10 — 沿长度: 5，沿宽度: 2，层数: 4，物品总数: 40。剩余长度、宽度和高度均为 0 cm。30 × 20 × 10 方向只能装入 36 件。';
 
   @override
   String get helpLimitsTitle => '验证与限制';
 
   @override
   String get helpLimitsContent =>
-      '纯几何正交规则排布算法。不计算箱体承重极限、易碎品防震气泡膜厚度、物品挤压形变或混合异形混装。';
+      '六个数值均为必填，每个都必须是不超过 1,000,000,000 的正数，最多 3 位小数。假设物品坚固、尺寸相同，并以同一方向排成整齐网格；不考虑混合方向、斜放、缓冲材料、箱壁厚度、重量或易碎性。单位仅用于标注结果，不会换算数值。';
 
   @override
   String get helpDataAndPrivacyTitle => '本地数据与广告';
 
   @override
   String get helpDataAndPrivacyContent =>
-      '所有尺寸计算均在设备本地离线执行，无网络传输。屏幕底部展示标准Google AdMob横幅广告。';
+      '计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言。屏幕底部会显示标准横幅广告，加载广告需要联网。';
+
+  @override
+  String get adPrivacyOptions => '广告隐私选项';
+
+  @override
+  String get adPrivacyError => '暂时无法打开隐私选项，请稍后重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -507,7 +521,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return '物品總數: $count';
   }
 
@@ -547,38 +561,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get helpProblemSolvedContent =>
-      '離線計算在長方體外箱中以不同正交旋轉方向可容納相同物品的最大數量、行/列/層排列及剩餘空間。';
+      '當所有物品朝同一方向排成整齊網格時，計算尺寸相同的長方體物品能裝入長方體箱子多少件。應用程式會比較物品每種 90° 擺放方向，並依物品總數排序。';
 
   @override
   String get helpHowToUseTitle => '使用方法';
 
   @override
-  String get helpHowToUseContent => '輸入外箱尺寸（長、寬、高）和單件物品尺寸（長、寬、高），接著點擊「計算裝載」。';
+  String get helpHowToUseContent =>
+      '可先選擇單位，接著輸入箱子的長度、寬度、高度和物品的長度、寬度、高度，再點按「計算裝入數量」。六個數值請使用同一單位。「重設」會清除數值和結果，並恢復預設單位。';
 
   @override
   String get helpReadingResultsTitle => '查看結果';
 
   @override
   String get helpReadingResultsContent =>
-      '顯示可容納物品總數、各軸向排列數量（長 × 寬 × 高）、體積利用率（%）以及箱內剩餘空間。';
+      '「方向結果」以 長 × 寬 × 高 的形式列出每種不同的物品方向，「最佳方案」排在最前。每張卡片顯示沿長度、沿寬度、層數、物品總數，以及箱內剩餘長度、寬度和高度。如果任何方向都放不下一件物品，會顯示無法放入的提示。';
 
   @override
   String get helpExampleTitle => '範例';
 
   @override
   String get helpExampleContent =>
-      '外箱: 30 x 20 x 10 cm | 物品: 10 x 10 x 5 cm\n結果: 長3個 x 寬2個 x 高2個 = 共裝載12件 (體積利用率 100%，餘量 0 cm)。';
+      '箱子 100 × 60 × 40 cm，物品 30 × 20 × 10 cm。\n最佳方案：20 × 30 × 10 — 沿長度: 5，沿寬度: 2，層數: 4，物品總數: 40。剩餘長度、寬度和高度皆為 0 cm。30 × 20 × 10 方向只能裝入 36 件。';
 
   @override
   String get helpLimitsTitle => '驗證與限制';
 
   @override
-  String get helpLimitsContent => '純幾何正交排列演算法。不考慮箱體承重極限、防震緩衝包材厚度、物品受壓形變或非正交混裝。';
+  String get helpLimitsContent =>
+      '六個數值皆為必填，每個都必須是不超過 1,000,000,000 的正數，最多 3 位小數。假設物品堅固、尺寸相同，並以同一方向排成整齊網格；不考慮混合方向、斜放、緩衝材料、箱壁厚度、重量或易碎性。單位僅用於標示結果，不會換算數值。';
 
   @override
   String get helpDataAndPrivacyTitle => '本機資料與廣告';
 
   @override
   String get helpDataAndPrivacyContent =>
-      '所有尺寸計算均在裝置本機離線執行，無網路傳輸。螢幕底部顯示標準Google AdMob橫幅廣告。';
+      '計算在裝置上完成。輸入的尺寸不會被儲存或傳送，關閉應用程式後即清除；裝置上只儲存您選擇的語言。畫面底部會顯示標準橫幅廣告，載入廣告需要網路連線。';
+
+  @override
+  String get adPrivacyOptions => '廣告隱私選項';
+
+  @override
+  String get adPrivacyError => '暫時無法開啟隱私選項，請稍後再試。';
 }

@@ -45,15 +45,17 @@
   "helpTooltip": "帮助与指南",
   "helpTitle": "箱包装载规划指南",
   "helpProblemSolvedTitle": "解决的问题",
-  "helpProblemSolvedContent": "离线计算在长方体外箱中以不同正交旋转方向能够容纳的相同物品的最大数量、行/列/层排列及剩余空间。",
+  "helpProblemSolvedContent": "当所有物品朝同一方向排成整齐网格时，计算尺寸相同的长方体物品能装入长方体箱子多少件。应用会比较物品每种 90° 摆放方向，并按物品总数排序。",
   "helpHowToUseTitle": "使用方法",
-  "helpHowToUseContent": "输入外箱尺寸（长、宽、高）和单件物品尺寸（长、宽、高），然后点击“计算装载”。",
+  "helpHowToUseContent": "可先选择单位，然后输入箱子的长度、宽度、高度和物品的长度、宽度、高度，再点按“计算装入数量”。六个数值请使用同一单位。“重置”会清除数值和结果，并恢复默认单位。",
   "helpReadingResultsTitle": "查看结果",
-  "helpReadingResultsContent": "显示可容纳的物品总数、各轴向排列数量（长 × 宽 × 高）、体积利用率（%）以及箱内剩余空间。",
+  "helpReadingResultsContent": "“方向结果”以 长 × 宽 × 高 的形式列出每种不同的物品方向，“最佳方案”排在最前。每张卡片显示沿长度、沿宽度、层数、物品总数，以及箱内剩余长度、宽度和高度。如果任何方向都放不下一件物品，会显示无法放入的提示。",
   "helpExampleTitle": "示例",
-  "helpExampleContent": "外箱: 30 x 20 x 10 cm | 物品: 10 x 10 x 5 cm\n结果: 长3个 x 宽2个 x 高2个 = 共装载12件 (体积利用率 100%，余量 0 cm)。",
+  "helpExampleContent": "箱子 100 × 60 × 40 cm，物品 30 × 20 × 10 cm。\n最佳方案：20 × 30 × 10 — 沿长度: 5，沿宽度: 2，层数: 4，物品总数: 40。剩余长度、宽度和高度均为 0 cm。30 × 20 × 10 方向只能装入 36 件。",
   "helpLimitsTitle": "验证与限制",
-  "helpLimitsContent": "纯几何正交规则排布算法。不计算箱体承重极限、易碎品防震气泡膜厚度、物品挤压形变或混合异形混装。",
+  "helpLimitsContent": "六个数值均为必填，每个都必须是不超过 1,000,000,000 的正数，最多 3 位小数。假设物品坚固、尺寸相同，并以同一方向排成整齐网格；不考虑混合方向、斜放、缓冲材料、箱壁厚度、重量或易碎性。单位仅用于标注结果，不会换算数值。",
   "helpDataAndPrivacyTitle": "本地数据与广告",
-  "helpDataAndPrivacyContent": "所有尺寸计算均在设备本地离线执行，无网络传输。屏幕底部展示标准Google AdMob横幅广告。"
+  "helpDataAndPrivacyContent": "计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言。屏幕底部会显示标准横幅广告，加载广告需要联网。",
+  "adPrivacyOptions": "广告隐私选项",
+  "adPrivacyError": "暂时无法打开隐私选项，请稍后重试。"
 }

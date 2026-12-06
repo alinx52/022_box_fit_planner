@@ -29,7 +29,12 @@ class FitResult {
   final double unusedHeight;
   final int evaluationIndex;
 
-  int get total => acrossLength * acrossWidth * layers;
+  /// Exact count; the per-axis counts can reach 1e12, so the product can
+  /// exceed 64-bit integers.
+  BigInt get total =>
+      BigInt.from(acrossLength) *
+      BigInt.from(acrossWidth) *
+      BigInt.from(layers);
 }
 
 List<FitResult> calculateFits(Dimensions box, Dimensions item) {

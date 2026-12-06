@@ -122,7 +122,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return 'Totaal voorwerpen: $count';
   }
 
@@ -162,40 +162,47 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Berekent hoeveel identieke rechthoekige artikelen in een doos passen per oriëntatie en berekent het overgebleven volume.';
+      'Berekent hoeveel identieke rechthoekige voorwerpen in een rechthoekige doos passen als ze allemaal in dezelfde stand in een recht raster liggen. Elke stand van het voorwerp onder 90° wordt geprobeerd en gerangschikt op totaal aantal voorwerpen.';
 
   @override
   String get helpHowToUseTitle => 'Gebruiksaanwijzing';
 
   @override
   String get helpHowToUseContent =>
-      'Voer doosafmetingen (L, B, H) en artikelafmetingen (L, B, H) in en tik op Berekenen.';
+      'Kies eventueel een eenheid, vul lengte, breedte en hoogte van de doos en van het voorwerp in en tik op Pasvorm berekenen. Gebruik voor alle zes waarden dezelfde eenheid. Opnieuw instellen wist waarden, resultaten en eenheid.';
 
   @override
   String get helpReadingResultsTitle => 'Resultaten aflezen';
 
   @override
   String get helpReadingResultsContent =>
-      'Toont totale artikelen, verdeling per as (L × B × H), volume-benuttingspercentage (%) en resterende doosruimte.';
+      'Resultaten per stand toont elke afzonderlijke stand van het voorwerp als lengte × breedte × hoogte, met de Beste pasvorm bovenaan. Elke kaart toont Over de lengte, Over de breedte, Lagen, Totaal voorwerpen en de ongebruikte lengte, breedte en hoogte in de doos. Past in geen enkele stand ook maar één voorwerp, dan verschijnt een melding dat er niets past.';
 
   @override
   String get helpExampleTitle => 'Voorbeeld';
 
   @override
   String get helpExampleContent =>
-      'Doos: 30 x 20 x 10 cm | Artikel: 10 x 10 x 5 cm\nResultaat: 3 lengte x 2 breedte x 2 hoogte = 12 artikelen (100% volume, 0 cm rest).';
+      'Doos 100 × 60 × 40 cm, voorwerp 30 × 20 × 10 cm.\nBeste pasvorm: 20 × 30 × 10 — Over de lengte: 5, Over de breedte: 2, Lagen: 4, Totaal voorwerpen: 40. Ongebruikte lengte, breedte en hoogte zijn allemaal 0 cm. In de stand 30 × 20 × 10 passen er maar 36.';
 
   @override
   String get helpLimitsTitle => 'Validatie & Beperkingen';
 
   @override
   String get helpLimitsContent =>
-      'Geometrische orthogonale pakberekening. Houdt geen rekening met gewichtslimieten, breekbaarheid of opvulmateriaal.';
+      'Alle zes waarden zijn verplicht. Elke waarde moet een positief getal tot 1.000.000.000 zijn met maximaal 3 decimalen. Voorwerpen gelden als stijf en identiek, allemaal in dezelfde stand in een recht raster: geen gemengde of schuine standen, opvulling, wanddikte, gewicht of breekbaarheid. De eenheid labelt alleen de resultaten; waarden worden niet omgerekend.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Lokale gegevens & Advertenties';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Alle afmetingen worden lokaal berekend zonder internetverbinding. Onderaan staat een standaard AdMob-banner.';
+      'Berekeningen gebeuren op je apparaat. Afmetingen worden niet opgeslagen of verzonden en verdwijnen als je de app sluit; alleen je taalkeuze wordt op het apparaat bewaard. Onderaan het scherm staat een standaard banneradvertentie die een internetverbinding nodig heeft.';
+
+  @override
+  String get adPrivacyOptions => 'Privacyopties voor advertenties';
+
+  @override
+  String get adPrivacyError =>
+      'De privacyopties zijn niet beschikbaar. Probeer het later opnieuw.';
 }

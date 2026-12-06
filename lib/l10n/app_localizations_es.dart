@@ -122,7 +122,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return 'Total de artículos: $count';
   }
 
@@ -162,40 +162,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Determina cuántos artículos rectangulares idénticos caben en una caja en diferentes orientaciones y calcula el espacio sobrante.';
+      'Calcula cuántos artículos rectangulares idénticos caben en una caja rectangular cuando todos se colocan en la misma dirección en una cuadrícula alineada. Prueba cada orientación de 90° del artículo y las ordena por total de artículos.';
 
   @override
   String get helpHowToUseTitle => 'Cómo usar';
 
   @override
   String get helpHowToUseContent =>
-      'Introduce las dimensiones de la caja exterior (largo, ancho, alto) y del artículo individual, y pulsa Calcular encaje.';
+      'Si quieres, elige una unidad; luego introduce el largo, el ancho y el alto de la caja y del artículo, y toca Calcular capacidad. Usa la misma unidad para los seis valores. Restablecer borra los valores, los resultados y la unidad.';
 
   @override
   String get helpReadingResultsTitle => 'Interpretación de resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Muestra total de artículos, distribución por eje (largo × ancho × alto), porcentaje de volumen útil (%) y espacio sobrante.';
+      'Resultados por orientación muestra cada orientación distinta del artículo como largo × ancho × alto, con el Mejor ajuste primero. Cada tarjeta indica A lo largo, A lo ancho, Capas, Total de artículos y el largo, el ancho y el alto sin usar en la caja. Si ninguna orientación admite ni un artículo, aparece un aviso de que nada cabe.';
 
   @override
   String get helpExampleTitle => 'Ejemplo';
 
   @override
   String get helpExampleContent =>
-      'Caja: 30 x 20 x 10 cm | Artículo: 10 x 10 x 5 cm\nResultado: 3 largo x 2 ancho x 2 alto = 12 artículos (100% volumen, 0 cm sobrante).';
+      'Caja 100 × 60 × 40 cm, artículo 30 × 20 × 10 cm.\nMejor ajuste: 20 × 30 × 10 — A lo largo: 5, A lo ancho: 2, Capas: 4, Total de artículos: 40. El largo, el ancho y el alto sin usar son 0 cm. La orientación 30 × 20 × 10 solo admite 36.';
 
   @override
   String get helpLimitsTitle => 'Validaciones y límites';
 
   @override
   String get helpLimitsContent =>
-      'Cálculo geométrico ortogonal. No considera límites de peso, fragilidad, deformación ni material de relleno protector.';
+      'Los seis valores son obligatorios. Cada uno debe ser un número positivo de hasta 1.000.000.000 con un máximo de 3 decimales. Se suponen artículos rígidos e idénticos, todos en la misma orientación en una cuadrícula recta: no se consideran orientaciones mixtas ni inclinadas, relleno, grosor de las paredes, peso ni fragilidad. La unidad solo etiqueta los resultados; los valores no se convierten.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Datos locales y anuncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Todas las dimensiones se calculan en el dispositivo sin conexión. Se muestra un banner estándar de AdMob en la parte inferior.';
+      'Los cálculos se hacen en tu dispositivo. Las dimensiones no se guardan ni se envían y se borran al cerrar la app; solo se guarda en el dispositivo el idioma elegido. En la parte inferior de la pantalla aparece un banner publicitario estándar que necesita conexión a internet.';
+
+  @override
+  String get adPrivacyOptions => 'Opciones de privacidad publicitaria';
+
+  @override
+  String get adPrivacyError =>
+      'Las opciones de privacidad no están disponibles. Inténtalo más tarde.';
 }

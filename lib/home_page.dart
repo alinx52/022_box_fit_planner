@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'help_page.dart';
 
 import 'package:flutter/material.dart';
@@ -191,6 +192,7 @@ class _HomePageState extends State<HomePage> {
             Row(
               children: [
                 Expanded(
+                  flex: 3,
                   child: FilledButton.icon(
                     key: const ValueKey('calculate-fit'),
                     onPressed: _calculate,
@@ -199,10 +201,13 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                OutlinedButton(
-                  key: const ValueKey('reset'),
-                  onPressed: _reset,
-                  child: Text(l10n.reset),
+                Flexible(
+                  flex: 2,
+                  child: OutlinedButton(
+                    key: const ValueKey('reset'),
+                    onPressed: _reset,
+                    child: Text(l10n.reset, textAlign: TextAlign.center),
+                  ),
                 ),
               ],
             ),
@@ -242,32 +247,42 @@ class _UnitSelector extends StatelessWidget {
           color: Theme.of(context).colorScheme.primary,
         ),
         const SizedBox(width: 8),
-        Text(l10n.unitLabel, style: Theme.of(context).textTheme.titleSmall),
-        const Spacer(),
-        PopupMenuButton<String>(
-          key: const ValueKey('unit-selector'),
-          initialValue: unit,
-          onSelected: onSelected,
-          itemBuilder: (context) => [
-            for (final value in const ['mm', 'cm', 'in', 'none'])
-              PopupMenuItem(value: value, child: Text(label(value))),
-          ],
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 48),
-            padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Theme.of(context).colorScheme.outlineVariant,
+        Expanded(
+          child: Text(
+            l10n.unitLabel,
+            style: Theme.of(context).textTheme.titleSmall,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Flexible(
+          child: PopupMenuButton<String>(
+            key: const ValueKey('unit-selector'),
+            initialValue: unit,
+            onSelected: onSelected,
+            itemBuilder: (context) => [
+              for (final value in const ['mm', 'cm', 'in', 'none'])
+                PopupMenuItem(value: value, child: Text(label(value))),
+            ],
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.outlineVariant,
+                ),
+                borderRadius: BorderRadius.circular(12),
               ),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(label(unit)),
-                const SizedBox(width: 4),
-                const Icon(Icons.expand_more, size: 20),
-              ],
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(label(unit), overflow: TextOverflow.ellipsis),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(Icons.expand_more, size: 20),
+                ],
+              ),
             ),
           ),
         ),
@@ -307,24 +322,48 @@ class _DimensionSection extends StatelessWidget {
                   color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 8),
-                Text(title, style: Theme.of(context).textTheme.titleSmall),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 10),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (var index = 0; index < fields.length; index++) ...[
-                  if (index > 0) const SizedBox(width: 8),
-                  Expanded(
-                    child: _DimensionInput(
-                      field: fields[index],
-                      controller: controllers[fields[index]]!,
-                      error: errors[fields[index]],
+            // Phones get one field per line so long labels and errors stay
+            // readable; wide layouts keep the three dimensions side by side.
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final inputs = [
+                  for (final field in fields)
+                    _DimensionInput(
+                      field: field,
+                      controller: controllers[field]!,
+                      error: errors[field],
                     ),
-                  ),
-                ],
-              ],
+                ];
+                if (constraints.maxWidth < 480) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var index = 0; index < inputs.length; index++) ...[
+                        if (index > 0) const SizedBox(height: 8),
+                        inputs[index],
+                      ],
+                    ],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var index = 0; index < inputs.length; index++) ...[
+                      if (index > 0) const SizedBox(width: 8),
+                      Expanded(child: inputs[index]),
+                    ],
+                  ],
+                );
+              },
             ),
           ],
         ),
@@ -364,16 +403,24 @@ class _DimensionInput extends StatelessWidget {
       _InputError.limit => l10n.errorLimit,
       null => null,
     };
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     return TextField(
       key: ValueKey(field.name),
       controller: controller,
+      // Numeric technical input keeps signs and decimals in visual order.
+      textDirection: TextDirection.ltr,
+      textAlign: isRtl ? TextAlign.right : TextAlign.left,
       keyboardType: const TextInputType.numberWithOptions(
         decimal: true,
         signed: true,
       ),
       inputFormatters: [LengthLimitingTextInputFormatter(32)],
       textInputAction: TextInputAction.next,
-      decoration: InputDecoration(labelText: label, errorText: errorText),
+      decoration: InputDecoration(
+        labelText: label,
+        errorText: errorText,
+        errorMaxLines: 3,
+      ),
     );
   }
 }
@@ -387,7 +434,7 @@ class _Results extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final nothingFits = results.every((result) => result.total == 0);
+    final nothingFits = results.every((result) => result.total == BigInt.zero);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -434,9 +481,12 @@ class _ResultCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     String dimension(double value) => formatMeasurement(value);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     String measurement(double value) {
       final formatted = formatMeasurement(value);
-      return unit == 'none' ? formatted : '$formatted $unit';
+      final text = unit == 'none' ? formatted : '$formatted $unit';
+      // Isolate "value unit" so RTL sentences do not reorder it.
+      return isRtl ? '\u2066$text\u2069' : text;
     }
 
     final orientation = result.orientation;
@@ -447,30 +497,38 @@ class _ResultCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                if (isBest) ...[
-                  Icon(
-                    Icons.star_rounded,
-                    size: 20,
-                    color: colorScheme.primary,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    l10n.bestFit,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  const Spacer(),
-                ] else ...[
+                if (isBest)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.star_rounded,
+                        size: 20,
+                        color: colorScheme.primary,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          l10n.bestFit,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
+                    ],
+                  )
+                else
                   Text(
                     l10n.orientation,
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
-                  const Spacer(),
-                ],
                 Text(
                   '${dimension(orientation.length)} × ${dimension(orientation.width)} × ${dimension(orientation.height)}',
                   key: isBest ? const ValueKey('best-orientation') : null,
+                  textDirection: TextDirection.ltr,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ],
@@ -484,7 +542,7 @@ class _ResultCard extends StatelessWidget {
                 Text(l10n.acrossWidth(result.acrossWidth)),
                 Text(l10n.layers(result.layers)),
                 Text(
-                  l10n.totalItems(result.total),
+                  l10n.totalItems(result.total.toString()),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ],
@@ -557,8 +615,9 @@ class _Footer extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           AppAppearanceMenu(
             selectedStyle: designStyle,
@@ -570,17 +629,15 @@ class _Footer extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           IconButton(
-                    icon: const Icon(Icons.help_outline),
-                    tooltip: AppLocalizations.of(context).helpTooltip,
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (context) => const HelpPage(),
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(width: 8),
+            icon: const Icon(Icons.help_outline),
+            tooltip: AppLocalizations.of(context).helpTooltip,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (context) => const HelpPage()),
+              );
+            },
+          ),
+          const SizedBox(width: 8),
 
           TextButton.icon(
             onPressed: () {

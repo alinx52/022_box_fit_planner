@@ -122,7 +122,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return 'Total de itens: $count';
   }
 
@@ -162,42 +162,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Determina quantos itens retangulares idênticos cabem em uma caixa externa em diferentes orientações e calcula a sobra de espaço.';
+      'Calcula quantos itens retangulares idênticos cabem em uma caixa retangular quando todos ficam na mesma direção em uma grade alinhada. Testa cada orientação de 90° do item e as ordena pelo total de itens.';
 
   @override
   String get helpHowToUseTitle => 'Como usar';
 
   @override
   String get helpHowToUseContent =>
-      'Digite as dimensões da caixa (comprimento, largura, altura) e do item individual e toque em Calcular encaixe.';
+      'Se quiser, escolha uma unidade, informe o comprimento, a largura e a altura da caixa e do item e toque em Calcular capacidade. Use a mesma unidade nos seis valores. Redefinir limpa os valores, os resultados e a unidade.';
 
   @override
   String get helpReadingResultsTitle => 'Leitura dos resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Mostra o total de itens, a distribuição por eixo (C × L × A), a utilização do volume (%) e o espaço livre restante.';
+      'Resultados por orientação lista cada orientação diferente do item como comprimento × largura × altura, com o Melhor encaixe primeiro. Cada cartão mostra No comprimento, Na largura, Camadas, Total de itens e o comprimento, a largura e a altura não usados na caixa. Se nenhuma orientação comportar nem um item, aparece um aviso de que nada cabe.';
 
   @override
   String get helpExampleTitle => 'Exemplo';
 
   @override
   String get helpExampleContent =>
-      'Caixa: 30 x 20 x 10 cm | Item: 10 x 10 x 5 cm\nResultado: 3 comp. x 2 larg. x 2 alt. = 12 itens (100% volume, 0 cm de sobra).';
+      'Caixa 100 × 60 × 40 cm, item 30 × 20 × 10 cm.\nMelhor encaixe: 20 × 30 × 10 — No comprimento: 5, Na largura: 2, Camadas: 4, Total de itens: 40. Comprimento, largura e altura não usados: 0 cm. A orientação 30 × 20 × 10 comporta só 36.';
 
   @override
   String get helpLimitsTitle => 'Validação e limites';
 
   @override
   String get helpLimitsContent =>
-      'Cálculo geométrico ortogonal. Não considera limites de peso, fragilidade, deformações ou plástico bolha.';
+      'Os seis valores são obrigatórios. Cada um deve ser um número positivo de até 1.000.000.000 com no máximo 3 casas decimais. Os itens são considerados rígidos e idênticos, todos na mesma orientação em uma grade reta: sem orientações mistas ou inclinadas, enchimento, espessura das paredes, peso ou fragilidade. A unidade só rotula os resultados; os valores não são convertidos.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dados locais e anúncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Todas as dimensões são calculadas no aparelho sem internet. Um banner padrão do AdMob é exibido abaixo.';
+      'Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma escolhido fica salvo no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
+
+  @override
+  String get adPrivacyOptions => 'Privacidade dos anúncios';
+
+  @override
+  String get adPrivacyError =>
+      'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -317,7 +324,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String totalItems(int count) {
+  String totalItems(String count) {
     return 'Total de itens: $count';
   }
 
@@ -357,40 +364,47 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpProblemSolvedContent =>
-      'Determina quantos itens retangulares idênticos cabem em uma caixa externa em diferentes orientações e calcula a sobra de espaço.';
+      'Calcula quantos itens retangulares idênticos cabem em uma caixa retangular quando todos ficam na mesma direção em uma grade alinhada. Testa cada orientação de 90° do item e as ordena pelo total de itens.';
 
   @override
   String get helpHowToUseTitle => 'Como usar';
 
   @override
   String get helpHowToUseContent =>
-      'Digite as dimensões da caixa (comprimento, largura, altura) e do item individual e toque em Calcular encaixe.';
+      'Se quiser, escolha uma unidade, informe o comprimento, a largura e a altura da caixa e do item e toque em Calcular capacidade. Use a mesma unidade nos seis valores. Redefinir limpa os valores, os resultados e a unidade.';
 
   @override
   String get helpReadingResultsTitle => 'Leitura dos resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Mostra o total de itens, a distribuição por eixo (C × L × A), a utilização do volume (%) e o espaço livre restante.';
+      'Resultados por orientação lista cada orientação diferente do item como comprimento × largura × altura, com o Melhor encaixe primeiro. Cada cartão mostra No comprimento, Na largura, Camadas, Total de itens e o comprimento, a largura e a altura não usados na caixa. Se nenhuma orientação comportar nem um item, aparece um aviso de que nada cabe.';
 
   @override
   String get helpExampleTitle => 'Exemplo';
 
   @override
   String get helpExampleContent =>
-      'Caixa: 30 x 20 x 10 cm | Item: 10 x 10 x 5 cm\nResultado: 3 comp. x 2 larg. x 2 alt. = 12 itens (100% volume, 0 cm de sobra).';
+      'Caixa 100 × 60 × 40 cm, item 30 × 20 × 10 cm.\nMelhor encaixe: 20 × 30 × 10 — No comprimento: 5, Na largura: 2, Camadas: 4, Total de itens: 40. Comprimento, largura e altura não usados: 0 cm. A orientação 30 × 20 × 10 comporta só 36.';
 
   @override
   String get helpLimitsTitle => 'Validação e limites';
 
   @override
   String get helpLimitsContent =>
-      'Cálculo geométrico ortogonal. Não considera limites de peso, fragilidade, deformações ou plástico bolha.';
+      'Os seis valores são obrigatórios. Cada um deve ser um número positivo de até 1.000.000.000 com no máximo 3 casas decimais. Os itens são considerados rígidos e idênticos, todos na mesma orientação em uma grade reta: sem orientações mistas ou inclinadas, enchimento, espessura das paredes, peso ou fragilidade. A unidade só rotula os resultados; os valores não são convertidos.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dados locais e anúncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Todas as dimensões são calculadas no aparelho sem internet. Um banner padrão do AdMob é exibido abaixo.';
+      'Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma escolhido fica salvo no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
+
+  @override
+  String get adPrivacyOptions => 'Privacidade dos anúncios';
+
+  @override
+  String get adPrivacyError =>
+      'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
 }
