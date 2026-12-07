@@ -55,7 +55,7 @@
   "helpLimitsTitle": "Validação e limites",
   "helpLimitsContent": "Os seis valores são obrigatórios. Cada um deve ser um número positivo de até 1.000.000.000 com no máximo 3 casas decimais. Use vírgula nas casas decimais, como em 8,5. Não use separador de milhar: digite 1000, e não 1.000 ou 1 000, e não combine o ponto com a vírgula. Os itens são considerados rígidos e idênticos, todos na mesma orientação em uma grade reta: sem orientações mistas ou inclinadas, enchimento, espessura das paredes, peso ou fragilidade. A unidade só rotula os resultados; os valores não são convertidos.",
   "helpDataAndPrivacyTitle": "Dados locais e anúncios",
-  "helpDataAndPrivacyContent": "Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma escolhido fica salvo no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.",
+  "helpDataAndPrivacyContent": "Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma e a aparência escolhidos ficam salvos no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.",
   "adPrivacyOptions": "Privacidade dos anúncios",
   "adPrivacyError": "As opções de privacidade estão indisponíveis. Tente novamente mais tarde."
 }

@@ -197,7 +197,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '계산은 기기에서 이루어집니다. 입력한 치수는 저장하거나 전송하지 않으며 앱을 닫으면 사라지고, 기기에는 선택한 언어만 저장됩니다. 화면 하단에 표준 배너 광고가 표시되며 광고를 불러오려면 인터넷 연결이 필요합니다.';
+      '계산은 기기에서 이루어집니다. 입력한 치수는 저장하거나 전송하지 않으며 앱을 닫으면 사라지고, 기기에는 선택한 언어와 화면 스타일만 저장됩니다. 화면 하단에 표준 배너 광고가 표시되며 광고를 불러오려면 인터넷 연결이 필요합니다.';
 
   @override
   String get adPrivacyOptions => '광고 개인정보 설정';

@@ -196,7 +196,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言。屏幕底部会显示标准横幅广告，加载广告需要联网。';
+      '计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言和外观。屏幕底部会显示标准横幅广告，加载广告需要联网。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
@@ -396,7 +396,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言。屏幕底部会显示标准横幅广告，加载广告需要联网。';
+      '计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言和外观。屏幕底部会显示标准横幅广告，加载广告需要联网。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
@@ -596,7 +596,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '計算在裝置上完成。輸入的尺寸不會被儲存或傳送，關閉應用程式後即清除；裝置上只儲存您選擇的語言。畫面底部會顯示標準橫幅廣告，載入廣告需要網路連線。';
+      '計算在裝置上完成。輸入的尺寸不會被儲存或傳送，關閉應用程式後即清除；裝置上只儲存您選擇的語言和外觀。畫面底部會顯示標準橫幅廣告，載入廣告需要網路連線。';
 
   @override
   String get adPrivacyOptions => '廣告隱私選項';

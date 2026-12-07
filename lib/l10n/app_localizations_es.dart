@@ -197,7 +197,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Los cálculos se hacen en tu dispositivo. Las dimensiones no se guardan ni se envían y se borran al cerrar la app; solo se guarda en el dispositivo el idioma elegido. En la parte inferior de la pantalla aparece un banner publicitario estándar que necesita conexión a internet.';
+      'Los cálculos se hacen en tu dispositivo. Las dimensiones no se guardan ni se envían y se borran al cerrar la app; solo se guardan en el dispositivo el idioma y la apariencia elegidos. En la parte inferior de la pantalla aparece un banner publicitario estándar que necesita conexión a internet.';
 
   @override
   String get adPrivacyOptions => 'Opciones de privacidad publicitaria';

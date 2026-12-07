@@ -197,7 +197,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Việc tính toán diễn ra trên thiết bị của bạn. Kích thước không được lưu hay gửi đi và sẽ mất khi đóng ứng dụng; chỉ ngôn ngữ bạn chọn được lưu trên thiết bị. Một quảng cáo biểu ngữ tiêu chuẩn hiển thị ở cuối màn hình và cần kết nối internet.';
+      'Việc tính toán diễn ra trên thiết bị của bạn. Kích thước không được lưu hay gửi đi và sẽ mất khi đóng ứng dụng; chỉ ngôn ngữ và giao diện bạn chọn được lưu trên thiết bị. Một quảng cáo biểu ngữ tiêu chuẩn hiển thị ở cuối màn hình và cần kết nối internet.';
 
   @override
   String get adPrivacyOptions => 'Tùy chọn quyền riêng tư quảng cáo';

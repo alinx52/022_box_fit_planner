@@ -460,7 +460,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpDataAndPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'Calculations run on your device. Dimensions are not saved or sent and are cleared when you close the app; only your language choice is stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.'**
+  /// **'Calculations run on your device. Dimensions are not saved or sent and are cleared when you close the app; only your language and appearance choices are stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.'**
   String get helpDataAndPrivacyContent;
 
   /// No description provided for @adPrivacyOptions.

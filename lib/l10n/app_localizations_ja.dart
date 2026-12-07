@@ -196,7 +196,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '計算は端末上で行われます。入力した寸法は保存も送信もされず、アプリを閉じると消えます。端末に保存されるのは選択した言語だけです。画面下部に標準バナー広告が表示され、広告の読み込みにはインターネット接続が必要です。';
+      '計算は端末上で行われます。入力した寸法は保存も送信もされず、アプリを閉じると消えます。端末に保存されるのは選択した言語と表示スタイルだけです。画面下部に標準バナー広告が表示され、広告の読み込みにはインターネット接続が必要です。';
 
   @override
   String get adPrivacyOptions => '広告のプライバシー設定';

@@ -197,7 +197,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma escolhido fica salvo no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
+      'Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma e a aparência escolhidos ficam salvos no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -399,7 +399,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma escolhido fica salvo no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
+      'Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma e a aparência escolhidos ficam salvos no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';

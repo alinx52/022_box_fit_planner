@@ -55,7 +55,7 @@
   "helpLimitsTitle": "Validaciones y límites",
   "helpLimitsContent": "Los seis valores son obligatorios. Cada uno debe ser un número positivo de hasta 1.000.000.000 con un máximo de 3 decimales. Para los decimales, usa la coma, como en 8,5. No uses separadores de miles: escribe 1000, no 1.000 ni 1 000, y no combines el punto con la coma. Se suponen artículos rígidos e idénticos, todos en la misma orientación en una cuadrícula recta: no se consideran orientaciones mixtas ni inclinadas, relleno, grosor de las paredes, peso ni fragilidad. La unidad solo etiqueta los resultados; los valores no se convierten.",
   "helpDataAndPrivacyTitle": "Datos locales y anuncios",
-  "helpDataAndPrivacyContent": "Los cálculos se hacen en tu dispositivo. Las dimensiones no se guardan ni se envían y se borran al cerrar la app; solo se guarda en el dispositivo el idioma elegido. En la parte inferior de la pantalla aparece un banner publicitario estándar que necesita conexión a internet.",
+  "helpDataAndPrivacyContent": "Los cálculos se hacen en tu dispositivo. Las dimensiones no se guardan ni se envían y se borran al cerrar la app; solo se guardan en el dispositivo el idioma y la apariencia elegidos. En la parte inferior de la pantalla aparece un banner publicitario estándar que necesita conexión a internet.",
   "adPrivacyOptions": "Opciones de privacidad publicitaria",
   "adPrivacyError": "Las opciones de privacidad no están disponibles. Inténtalo más tarde."
 }

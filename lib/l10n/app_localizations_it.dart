@@ -197,7 +197,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'I calcoli avvengono sul dispositivo. Le dimensioni non vengono salvate né inviate e si cancellano alla chiusura dell’app; sul dispositivo viene salvata solo la lingua scelta. In fondo allo schermo compare un banner pubblicitario standard che richiede una connessione a Internet.';
+      'I calcoli avvengono sul dispositivo. Le dimensioni non vengono salvate né inviate e si cancellano alla chiusura dell’app; sul dispositivo vengono salvati solo la lingua e l’aspetto scelti. In fondo allo schermo compare un banner pubblicitario standard che richiede una connessione a Internet.';
 
   @override
   String get adPrivacyOptions => 'Privacy degli annunci';

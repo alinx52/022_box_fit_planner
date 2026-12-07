@@ -197,7 +197,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Berekeningen gebeuren op je apparaat. Afmetingen worden niet opgeslagen of verzonden en verdwijnen als je de app sluit; alleen je taalkeuze wordt op het apparaat bewaard. Onderaan het scherm staat een standaard banneradvertentie die een internetverbinding nodig heeft.';
+      'Berekeningen gebeuren op je apparaat. Afmetingen worden niet opgeslagen of verzonden en verdwijnen als je de app sluit; alleen je gekozen taal en weergave worden op het apparaat bewaard. Onderaan het scherm staat een standaard banneradvertentie die een internetverbinding nodig heeft.';
 
   @override
   String get adPrivacyOptions => 'Privacyopties voor advertenties';
