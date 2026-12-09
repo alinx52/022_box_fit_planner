@@ -197,7 +197,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Расчёты выполняются на устройстве. Размеры не сохраняются и не отправляются и удаляются при закрытии приложения; на устройстве сохраняются только выбранные язык и оформление. Внизу экрана показывается стандартный рекламный баннер, для загрузки которого нужен интернет.';
+      'Расчёты выполняются на устройстве, и приложение само ничего не отправляет. Размеры и результат покидают устройство, только если вы нажмёте «Копировать результат» или «Поделиться результатом» и сами выберете, куда их вставить или отправить. Последние размеры, единица измерения и результат сохраняются на этом устройстве и восстанавливаются при следующем запуске; кнопка «Сбросить» удаляет их. Выбранные язык и оформление также сохраняются на устройстве. Внизу экрана показывается стандартный рекламный баннер, для загрузки которого нужен интернет.';
 
   @override
   String get adPrivacyOptions => 'Конфиденциальность рекламы';
@@ -205,4 +205,31 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Настройки конфиденциальности недоступны. Повторите попытку позже.';
+
+  @override
+  String get copyResultTooltip => 'Копировать результат';
+
+  @override
+  String get shareResultTooltip => 'Поделиться результатом';
+
+  @override
+  String get resultCopied => 'Результат скопирован';
+
+  @override
+  String get tryExample => 'Попробовать пример';
+
+  @override
+  String summaryBox(String value) {
+    return 'Размеры коробки: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Размеры предмета: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Лучший вариант: $value';
+  }
 }

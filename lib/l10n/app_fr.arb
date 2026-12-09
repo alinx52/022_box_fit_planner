@@ -55,7 +55,14 @@
   "helpLimitsTitle": "Validations et limites",
   "helpLimitsContent": "Les six valeurs sont obligatoires. Chacune doit être un nombre positif d’au plus 1 000 000 000, avec 3 décimales au maximum. Pour les décimales, utilisez la virgule, comme dans 8,5. N’utilisez pas de séparateur de milliers : saisissez 1000, et non 1.000 ou 1 000, et ne combinez pas le point et la virgule. Les articles sont supposés rigides et identiques, tous orientés de la même façon dans une grille droite : pas d’orientations mixtes ou inclinées, de calage, d’épaisseur de paroi, de poids ni de fragilité. L’unité sert uniquement à étiqueter les résultats ; les valeurs ne sont pas converties.",
   "helpDataAndPrivacyTitle": "Données locales et publicités",
-  "helpDataAndPrivacyContent": "Les calculs sont effectués sur votre appareil. Les dimensions ne sont ni enregistrées ni envoyées et disparaissent à la fermeture de l’app ; seules la langue et l’apparence choisies sont stockées sur l’appareil. Une bannière publicitaire standard s’affiche en bas de l’écran et nécessite une connexion Internet.",
+  "helpDataAndPrivacyContent": "Les calculs sont effectués sur votre appareil et l’app n’envoie rien d’elle-même. Les dimensions et le résultat ne quittent l’appareil que si vous touchez « Copier le résultat » ou « Partager le résultat » et choisissez où les coller ou les envoyer. Les dernières dimensions, l’unité et le résultat sont enregistrés sur cet appareil et restaurés la fois suivante ; Réinitialiser les efface. La langue et l’apparence choisies sont aussi stockées sur l’appareil. Une bannière publicitaire standard s’affiche en bas de l’écran et nécessite une connexion Internet.",
   "adPrivacyOptions": "Confidentialité des publicités",
-  "adPrivacyError": "Les options de confidentialité sont indisponibles. Réessayez plus tard."
+  "adPrivacyError": "Les options de confidentialité sont indisponibles. Réessayez plus tard.",
+  "copyResultTooltip": "Copier le résultat",
+  "shareResultTooltip": "Partager le résultat",
+  "resultCopied": "Résultat copié",
+  "tryExample": "Essayer l’exemple",
+  "summaryBox": "Dimensions de la boîte : {value}",
+  "summaryItem": "Dimensions de l’article : {value}",
+  "summaryBestFit": "Meilleur ajustement : {value}"
 }

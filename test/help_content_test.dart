@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show Locale;
 
 import 'package:box_fit_planner/fit_calculator.dart';
 import 'package:box_fit_planner/l10n/app_localizations.dart';
@@ -64,6 +65,21 @@ void main() {
       );
       expect(l10n.helpHowToUseContent, contains(l10n.reset), reason: tag);
     }
+  });
+
+  test('privacy help discloses that copy and share export the result', () {
+    // The result can leave the device through the user's own Copy result or
+    // Share result tap, so the data notice must say so instead of claiming
+    // that nothing is ever sent.
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      final notice = _plain(l10n.helpDataAndPrivacyContent);
+      final tag = locale.toLanguageTag();
+      expect(notice, contains(l10n.copyResultTooltip), reason: tag);
+      expect(notice, contains(l10n.shareResultTooltip), reason: tag);
+    }
+    final en = lookupAppLocalizations(const Locale('en'));
+    expect(en.helpDataAndPrivacyContent, isNot(contains('nothing is sent')));
   });
 
   test('help never describes features the app does not have', () {

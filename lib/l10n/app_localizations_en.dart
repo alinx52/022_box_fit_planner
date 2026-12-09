@@ -197,7 +197,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Calculations run on your device. Dimensions are not saved or sent and are cleared when you close the app; only your language and appearance choices are stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.';
+      'Calculations run on your device and the app sends nothing by itself. Your dimensions and result leave the device only if you tap Copy result or Share result and choose where to paste or send them. Your latest dimensions, unit and result are saved on this device and restored next time; Reset removes them. Your language and appearance choices are also stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.';
 
   @override
   String get adPrivacyOptions => 'Ad privacy options';
@@ -205,4 +205,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Privacy options are unavailable. Please try again later.';
+
+  @override
+  String get copyResultTooltip => 'Copy result';
+
+  @override
+  String get shareResultTooltip => 'Share result';
+
+  @override
+  String get resultCopied => 'Result copied';
+
+  @override
+  String get tryExample => 'Try example';
+
+  @override
+  String summaryBox(String value) {
+    return 'Box dimensions: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Item dimensions: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Best fit: $value';
+  }
 }

@@ -197,7 +197,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'गणना आपके डिवाइस पर होती है। माप न सहेजे जाते हैं न भेजे जाते हैं, और ऐप बंद करने पर मिट जाते हैं; डिवाइस पर सिर्फ़ आपकी चुनी हुई भाषा और रूप सहेजे जाते हैं। स्क्रीन के नीचे एक सामान्य बैनर विज्ञापन दिखता है, जिसके लिए इंटरनेट कनेक्शन चाहिए।';
+      'गणना आपके डिवाइस पर होती है और ऐप अपने आप कुछ भी नहीं भेजता। आपके माप और परिणाम डिवाइस से तभी बाहर जाते हैं जब आप “परिणाम कॉपी करें” या “परिणाम साझा करें” पर टैप करके ख़ुद चुनते हैं कि उन्हें कहाँ चिपकाना या भेजना है। आपके आख़िरी माप, इकाई और परिणाम इसी डिवाइस पर सहेजे जाते हैं और अगली बार वापस दिखते हैं; रीसेट करें उन्हें हटा देता है। आपकी चुनी हुई भाषा और रूप भी डिवाइस पर सहेजे जाते हैं। स्क्रीन के नीचे एक सामान्य बैनर विज्ञापन दिखता है, जिसके लिए इंटरनेट कनेक्शन चाहिए।';
 
   @override
   String get adPrivacyOptions => 'विज्ञापन निजता विकल्प';
@@ -205,4 +205,31 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'निजता विकल्प उपलब्ध नहीं हैं। कृपया बाद में फिर कोशिश करें।';
+
+  @override
+  String get copyResultTooltip => 'परिणाम कॉपी करें';
+
+  @override
+  String get shareResultTooltip => 'परिणाम साझा करें';
+
+  @override
+  String get resultCopied => 'परिणाम कॉपी हो गया';
+
+  @override
+  String get tryExample => 'उदाहरण आज़माएँ';
+
+  @override
+  String summaryBox(String value) {
+    return 'बॉक्स के माप: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'सामान के माप: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'सबसे अच्छा फ़िट: $value';
+  }
 }

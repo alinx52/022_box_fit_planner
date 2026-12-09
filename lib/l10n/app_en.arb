@@ -104,7 +104,35 @@
   "helpLimitsTitle": "Validation & Limitations",
   "helpLimitsContent": "All six values are required. Each must be a positive number up to 1,000,000,000 with at most 3 decimal places. For decimals, use a period, as in 8.5. Do not use thousands separators: enter 1000, not 1,000 or 1 000, and do not mix periods and commas. Items are treated as rigid and identical, all in one orientation in a straight grid: no mixed or angled placement, padding, wall thickness, weight or fragility. The unit only labels results; values are not converted.",
   "helpDataAndPrivacyTitle": "Local Data & Ads",
-  "helpDataAndPrivacyContent": "Calculations run on your device. Dimensions are not saved or sent and are cleared when you close the app; only your language and appearance choices are stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.",
+  "helpDataAndPrivacyContent": "Calculations run on your device and the app sends nothing by itself. Your dimensions and result leave the device only if you tap Copy result or Share result and choose where to paste or send them. Your latest dimensions, unit and result are saved on this device and restored next time; Reset removes them. Your language and appearance choices are also stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.",
   "adPrivacyOptions": "Ad privacy options",
-  "adPrivacyError": "Privacy options are unavailable. Please try again later."
+  "adPrivacyError": "Privacy options are unavailable. Please try again later.",
+  "copyResultTooltip": "Copy result",
+  "shareResultTooltip": "Share result",
+  "resultCopied": "Result copied",
+  "tryExample": "Try example",
+  "summaryBox": "Box dimensions: {value}",
+  "@summaryBox": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryItem": "Item dimensions: {value}",
+  "@summaryItem": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryBestFit": "Best fit: {value}",
+  "@summaryBestFit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

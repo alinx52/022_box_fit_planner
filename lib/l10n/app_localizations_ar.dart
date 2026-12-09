@@ -197,7 +197,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'تتم الحسابات على جهازك. لا تُحفظ الأبعاد ولا تُرسل، وتُمحى عند إغلاق التطبيق؛ ولا يُحفظ على الجهاز سوى اللغة والمظهر اللذين اخترتهما. يظهر إعلان بانر قياسي أسفل الشاشة ويحتاج إلى اتصال بالإنترنت.';
+      'تتم الحسابات على جهازك ولا يرسل التطبيق أي شيء من تلقاء نفسه. لا تغادر الأبعاد والنتيجة جهازك إلا إذا ضغطت على «نسخ النتيجة» أو «مشاركة النتيجة» واخترت بنفسك أين تلصقها أو ترسلها. تُحفظ آخر الأبعاد والوحدة والنتيجة على هذا الجهاز وتُستعاد في المرة التالية، ويحذفها زر إعادة الضبط. وتُحفظ على الجهاز أيضًا اللغة والمظهر اللذان اخترتهما. يظهر إعلان بانر قياسي أسفل الشاشة ويحتاج إلى اتصال بالإنترنت.';
 
   @override
   String get adPrivacyOptions => 'خيارات خصوصية الإعلانات';
@@ -205,4 +205,31 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'خيارات الخصوصية غير متاحة. يُرجى المحاولة لاحقًا.';
+
+  @override
+  String get copyResultTooltip => 'نسخ النتيجة';
+
+  @override
+  String get shareResultTooltip => 'مشاركة النتيجة';
+
+  @override
+  String get resultCopied => 'تم نسخ النتيجة';
+
+  @override
+  String get tryExample => 'تجربة المثال';
+
+  @override
+  String summaryBox(String value) {
+    return 'أبعاد الصندوق: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'أبعاد العنصر: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'أفضل ملاءمة: $value';
+  }
 }

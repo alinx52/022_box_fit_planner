@@ -55,7 +55,14 @@
   "helpLimitsTitle": "Validierung & Grenzen",
   "helpLimitsContent": "Alle sechs Werte sind Pflichtfelder. Jeder muss eine positive Zahl bis 1.000.000.000 mit höchstens 3 Nachkommastellen sein. Dezimalstellen werden mit Komma geschrieben, z. B. 8,5. Tausendertrennzeichen sind nicht erlaubt: Geben Sie 1000 ein, nicht 1.000 oder 1 000, und mischen Sie Punkt und Komma nicht. Gegenstände gelten als starr und gleich groß und liegen alle gleich ausgerichtet in einem geraden Raster: keine gemischten oder schrägen Ausrichtungen, kein Polster, keine Wandstärke, kein Gewicht und keine Zerbrechlichkeit. Die Einheit beschriftet nur die Ergebnisse; Werte werden nicht umgerechnet.",
   "helpDataAndPrivacyTitle": "Lokale Daten & Werbung",
-  "helpDataAndPrivacyContent": "Die Berechnung erfolgt auf Ihrem Gerät. Maße werden weder gespeichert noch gesendet und beim Schließen der App verworfen; nur die gewählte Sprache und Darstellung werden auf dem Gerät gespeichert. Unten auf dem Bildschirm erscheint ein Standard-Werbebanner, das eine Internetverbindung benötigt.",
+  "helpDataAndPrivacyContent": "Die Berechnung erfolgt auf Ihrem Gerät, und die App sendet von sich aus nichts. Maße und Ergebnis verlassen das Gerät nur, wenn Sie auf „Ergebnis kopieren“ oder „Ergebnis teilen“ tippen und selbst wählen, wo Sie sie einfügen oder wohin Sie sie senden. Die zuletzt eingegebenen Maße, die Einheit und das Ergebnis werden auf diesem Gerät gespeichert und beim nächsten Start wiederhergestellt; Zurücksetzen löscht sie. Auch die gewählte Sprache und Darstellung werden auf dem Gerät gespeichert. Unten auf dem Bildschirm erscheint ein Standard-Werbebanner, das eine Internetverbindung benötigt.",
   "adPrivacyOptions": "Datenschutz für Werbung",
-  "adPrivacyError": "Datenschutzoptionen sind nicht verfügbar. Bitte später erneut versuchen."
+  "adPrivacyError": "Datenschutzoptionen sind nicht verfügbar. Bitte später erneut versuchen.",
+  "copyResultTooltip": "Ergebnis kopieren",
+  "shareResultTooltip": "Ergebnis teilen",
+  "resultCopied": "Ergebnis kopiert",
+  "tryExample": "Beispiel testen",
+  "summaryBox": "Kartonmaße: {value}",
+  "summaryItem": "Gegenstandsmaße: {value}",
+  "summaryBestFit": "Beste Passform: {value}"
 }

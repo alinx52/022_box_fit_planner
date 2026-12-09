@@ -55,7 +55,14 @@
   "helpLimitsTitle": "验证与限制",
   "helpLimitsContent": "六个数值均为必填，每个都必须是不超过 1,000,000,000 的正数，最多 3 位小数。小数请用句点表示，例如 8.5。不能使用千位分隔符：请输入 1000，而不是 1,000 或 1 000，也不要混用句点和逗号。假设物品坚固、尺寸相同，并以同一方向排成整齐网格；不考虑混合方向、斜放、缓冲材料、箱壁厚度、重量或易碎性。单位仅用于标注结果，不会换算数值。",
   "helpDataAndPrivacyTitle": "本地数据与广告",
-  "helpDataAndPrivacyContent": "计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言和外观。屏幕底部会显示标准横幅广告，加载广告需要联网。",
+  "helpDataAndPrivacyContent": "计算在设备上完成，应用不会自行发送任何内容。只有当您点按“复制结果”或“分享结果”并自行选择粘贴或发送位置时，尺寸和结果才会离开设备。最近输入的尺寸、单位和结果会保存在此设备上，下次打开时恢复；点击重置即可删除。您选择的语言和外观也保存在设备上。屏幕底部会显示标准横幅广告，加载广告需要联网。",
   "adPrivacyOptions": "广告隐私选项",
-  "adPrivacyError": "暂时无法打开隐私选项，请稍后重试。"
+  "adPrivacyError": "暂时无法打开隐私选项，请稍后重试。",
+  "copyResultTooltip": "复制结果",
+  "shareResultTooltip": "分享结果",
+  "resultCopied": "结果已复制",
+  "tryExample": "试用示例",
+  "summaryBox": "箱子尺寸: {value}",
+  "summaryItem": "物品尺寸: {value}",
+  "summaryBestFit": "最佳方案: {value}"
 }

@@ -8,11 +8,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'ad_banner.dart';
 import 'app_config.dart';
+import 'app_haptics.dart';
 import 'app_language_menu.dart';
 import 'design_system.dart';
 import 'fit_calculator.dart';
 import 'l10n/app_localizations.dart';
 import 'locale_decimal.dart';
+import 'session_store.dart';
+import 'task_actions.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({
@@ -43,20 +46,148 @@ enum _DimensionField {
 
 enum _InputError { required, positive, number, finite, precision, limit }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final _controllers = <_DimensionField, TextEditingController>{
     for (final field in _DimensionField.values) field: TextEditingController(),
   };
   final _errors = <_DimensionField, _InputError>{};
   List<FitResult>? _results;
+  Dimensions? _resultBox;
+  Dimensions? _resultItem;
   String _unit = 'cm';
+  bool _sessionLoaded = false;
+  bool _hasInput = false;
+  Timer? _saveTimer;
+
+  /// The HelpPage example: box 100 x 60 x 40 cm, item 30 x 20 x 10 cm.
+  static const _example = <_DimensionField, String>{
+    _DimensionField.boxLength: '100',
+    _DimensionField.boxWidth: '60',
+    _DimensionField.boxHeight: '40',
+    _DimensionField.itemLength: '30',
+    _DimensionField.itemWidth: '20',
+    _DimensionField.itemHeight: '10',
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    for (final controller in _controllers.values) {
+      controller.addListener(_onTextChanged);
+    }
+    unawaited(_restoreSession());
+  }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _flushPendingSave();
     for (final controller in _controllers.values) {
       controller.dispose();
     }
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _flushPendingSave();
+  }
+
+  /// Writes a debounced edit immediately instead of dropping it when the app
+  /// is backgrounded or the page goes away.
+  void _flushPendingSave() {
+    if (_saveTimer?.isActive ?? false) _saveSession();
+  }
+
+  void _onTextChanged() {
+    final hasInput = _controllers.values.any(
+      (controller) => controller.text.isNotEmpty,
+    );
+    if (hasInput != _hasInput) {
+      setState(() => _hasInput = hasInput);
+    }
+    if (!_sessionLoaded) return;
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 400), _saveSession);
+  }
+
+  Future<void> _restoreSession() async {
+    final saved = await AppSessionStore.load();
+    if (!mounted) return;
+    // Never overwrite anything the user started typing while loading.
+    if (saved == null || _hasInput || _results != null) {
+      setState(() => _sessionLoaded = true);
+      return;
+    }
+    final fields = saved['fields'];
+    final unit = saved['unit'];
+    final result = saved['result'];
+    if (fields is Map) {
+      for (final field in _DimensionField.values) {
+        final text = fields[field.name];
+        if (text is String) _controllers[field]!.text = text;
+      }
+    }
+    setState(() {
+      if (unit is String && _units.contains(unit)) _unit = unit;
+      if (result is List &&
+          result.length == 6 &&
+          result.every((value) => value is num && value > 0)) {
+        final values = [for (final value in result) (value as num).toDouble()];
+        _setResult(
+          Dimensions(values[0], values[1], values[2]),
+          Dimensions(values[3], values[4], values[5]),
+        );
+      }
+      _sessionLoaded = true;
+    });
+  }
+
+  void _saveSession() {
+    _saveTimer?.cancel();
+    final box = _resultBox;
+    final item = _resultItem;
+    unawaited(
+      AppSessionStore.save({
+        'unit': _unit,
+        'fields': {
+          for (final entry in _controllers.entries)
+            entry.key.name: entry.value.text,
+        },
+        'result': box == null || item == null || _results == null
+            ? null
+            : [
+                box.length,
+                box.width,
+                box.height,
+                item.length,
+                item.width,
+                item.height,
+              ],
+      }),
+    );
+  }
+
+  void _setResult(Dimensions box, Dimensions item) {
+    _resultBox = box;
+    _resultItem = item;
+    _results = calculateFits(box, item);
+  }
+
+  void _tryExample() {
+    for (final entry in _example.entries) {
+      _controllers[entry.key]!.text = entry.value;
+    }
+    setState(() => _unit = 'cm');
+    _calculate();
+  }
+
+  void _selectUnit(String unit) {
+    if (unit == _unit) return;
+    AppHaptics.selection();
+    setState(() => _unit = unit);
+    _saveSession();
   }
 
   String get _decimalSeparator =>
@@ -95,11 +226,13 @@ class _HomePageState extends State<HomePage> {
       if (error != null) newErrors[entry.key] = error;
     }
     if (newErrors.isNotEmpty) {
+      AppHaptics.error();
       setState(() {
         _errors
           ..clear()
           ..addAll(newErrors);
       });
+      _saveSession();
       return;
     }
 
@@ -119,10 +252,12 @@ class _HomePageState extends State<HomePage> {
       value(_DimensionField.itemWidth),
       value(_DimensionField.itemHeight),
     );
+    AppHaptics.success();
     setState(() {
       _errors.clear();
-      _results = calculateFits(box, item);
+      _setResult(box, item);
     });
+    _saveSession();
   }
 
   void _reset() {
@@ -130,11 +265,15 @@ class _HomePageState extends State<HomePage> {
     for (final controller in _controllers.values) {
       controller.clear();
     }
+    _saveTimer?.cancel();
     setState(() {
       _errors.clear();
       _results = null;
+      _resultBox = null;
+      _resultItem = null;
       _unit = 'cm';
     });
+    unawaited(AppSessionStore.clear());
   }
 
   @override
@@ -206,11 +345,14 @@ class _HomePageState extends State<HomePage> {
               l10n.appDescription,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            const SizedBox(height: 12),
-            _UnitSelector(
-              unit: _unit,
-              onSelected: (unit) => setState(() => _unit = unit),
-            ),
+            if (_sessionLoaded && !_hasInput && _results == null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TryExampleButton(onPressed: _tryExample),
+              )
+            else
+              const SizedBox(height: 12),
+            _UnitSelector(unit: _unit, onSelected: _selectUnit),
             const SizedBox(height: 12),
             _DimensionSection(
               title: l10n.boxDimensions,
@@ -237,7 +379,12 @@ class _HomePageState extends State<HomePage> {
             ),
             if (_results case final results?) ...[
               const SizedBox(height: 24),
-              _Results(results: results, unit: _unit),
+              _Results(
+                results: results,
+                unit: _unit,
+                box: _resultBox!,
+                item: _resultItem!,
+              ),
             ],
             const SizedBox(height: 20),
             _Assumptions(),
@@ -247,6 +394,8 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
+const _units = ['mm', 'cm', 'in', 'none'];
 
 class _UnitSelector extends StatelessWidget {
   const _UnitSelector({required this.unit, required this.onSelected});
@@ -285,7 +434,7 @@ class _UnitSelector extends StatelessWidget {
             initialValue: unit,
             onSelected: onSelected,
             itemBuilder: (context) => [
-              for (final value in const ['mm', 'cm', 'in', 'none'])
+              for (final value in _units)
                 PopupMenuItem(value: value, child: Text(label(value))),
             ],
             child: Container(
@@ -453,19 +602,66 @@ class _DimensionInput extends StatelessWidget {
 }
 
 class _Results extends StatelessWidget {
-  const _Results({required this.results, required this.unit});
+  const _Results({
+    required this.results,
+    required this.unit,
+    required this.box,
+    required this.item,
+  });
 
   final List<FitResult> results;
   final String unit;
+  final Dimensions box;
+  final Dimensions item;
+
+  /// Plain-text form of the dimensions and best fit for copy and share.
+  String _summary(AppLocalizations l10n, String decimalSeparator) {
+    String number(double value) =>
+        formatMeasurement(value, decimalSeparator: decimalSeparator);
+    String withUnit(String value) => unit == 'none' ? value : '$value $unit';
+    String size(Dimensions value) => withUnit(
+      '${number(value.length)} × ${number(value.width)} × ${number(value.height)}',
+    );
+    final lines = [l10n.summaryBox(size(box)), l10n.summaryItem(size(item))];
+    final best = results.isEmpty ? null : results.first;
+    if (best == null || best.total == BigInt.zero) {
+      lines.add(l10n.nothingFits);
+    } else {
+      lines.addAll([
+        l10n.summaryBestFit(size(best.orientation)),
+        l10n.acrossLength(best.acrossLength),
+        l10n.acrossWidth(best.acrossWidth),
+        l10n.layers(best.layers),
+        l10n.totalItems(best.total.toString()),
+        l10n.unusedLength(withUnit(number(best.unusedLength))),
+        l10n.unusedWidth(withUnit(number(best.unusedWidth))),
+        l10n.unusedHeight(withUnit(number(best.unusedHeight))),
+      ]);
+    }
+    return lines.join('\n');
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final nothingFits = results.every((result) => result.total == BigInt.zero);
+    final decimalSeparator = decimalSeparatorFor(
+      Localizations.localeOf(context).toString(),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.resultsTitle, style: Theme.of(context).textTheme.titleLarge),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.resultsTitle,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            ResultActions(text: _summary(l10n, decimalSeparator)),
+          ],
+        ),
         if (nothingFits) ...[
           const SizedBox(height: 8),
           Material(

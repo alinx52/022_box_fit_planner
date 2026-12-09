@@ -460,7 +460,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpDataAndPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'Calculations run on your device. Dimensions are not saved or sent and are cleared when you close the app; only your language and appearance choices are stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.'**
+  /// **'Calculations run on your device and the app sends nothing by itself. Your dimensions and result leave the device only if you tap Copy result or Share result and choose where to paste or send them. Your latest dimensions, unit and result are saved on this device and restored next time; Reset removes them. Your language and appearance choices are also stored on the device. A standard banner ad appears at the bottom of the screen and needs an internet connection.'**
   String get helpDataAndPrivacyContent;
 
   /// No description provided for @adPrivacyOptions.
@@ -474,6 +474,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy options are unavailable. Please try again later.'**
   String get adPrivacyError;
+
+  /// No description provided for @copyResultTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy result'**
+  String get copyResultTooltip;
+
+  /// No description provided for @shareResultTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share result'**
+  String get shareResultTooltip;
+
+  /// No description provided for @resultCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Result copied'**
+  String get resultCopied;
+
+  /// No description provided for @tryExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try example'**
+  String get tryExample;
+
+  /// No description provided for @summaryBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Box dimensions: {value}'**
+  String summaryBox(String value);
+
+  /// No description provided for @summaryItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item dimensions: {value}'**
+  String summaryItem(String value);
+
+  /// No description provided for @summaryBestFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Best fit: {value}'**
+  String summaryBestFit(String value);
 }
 
 class _AppLocalizationsDelegate

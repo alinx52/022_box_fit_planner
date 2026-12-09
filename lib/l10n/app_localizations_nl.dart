@@ -197,7 +197,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Berekeningen gebeuren op je apparaat. Afmetingen worden niet opgeslagen of verzonden en verdwijnen als je de app sluit; alleen je gekozen taal en weergave worden op het apparaat bewaard. Onderaan het scherm staat een standaard banneradvertentie die een internetverbinding nodig heeft.';
+      'Berekeningen gebeuren op je apparaat en de app verzendt uit zichzelf niets. Je afmetingen en resultaat verlaten het apparaat alleen als je op ‘Resultaat kopiëren’ of ‘Resultaat delen’ tikt en zelf kiest waar je ze plakt of naartoe stuurt. Je laatste afmetingen, eenheid en resultaat worden op dit apparaat opgeslagen en de volgende keer hersteld; Opnieuw instellen wist ze. Ook je gekozen taal en weergave worden op het apparaat bewaard. Onderaan het scherm staat een standaard banneradvertentie die een internetverbinding nodig heeft.';
 
   @override
   String get adPrivacyOptions => 'Privacyopties voor advertenties';
@@ -205,4 +205,31 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'De privacyopties zijn niet beschikbaar. Probeer het later opnieuw.';
+
+  @override
+  String get copyResultTooltip => 'Resultaat kopiëren';
+
+  @override
+  String get shareResultTooltip => 'Resultaat delen';
+
+  @override
+  String get resultCopied => 'Resultaat gekopieerd';
+
+  @override
+  String get tryExample => 'Voorbeeld proberen';
+
+  @override
+  String summaryBox(String value) {
+    return 'Afmetingen doos: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Afmetingen voorwerp: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Beste pasvorm: $value';
+  }
 }

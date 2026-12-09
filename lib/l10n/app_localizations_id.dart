@@ -197,11 +197,38 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Perhitungan dilakukan di perangkat Anda. Dimensi tidak disimpan atau dikirim dan hilang saat aplikasi ditutup; hanya pilihan bahasa dan tampilan yang disimpan di perangkat. Iklan banner standar tampil di bagian bawah layar dan memerlukan koneksi internet.';
+      'Perhitungan dilakukan di perangkat Anda dan aplikasi tidak mengirim apa pun dengan sendirinya. Dimensi dan hasil hanya keluar dari perangkat jika Anda mengetuk “Salin hasil” atau “Bagikan hasil” dan memilih sendiri tempat menempel atau mengirimnya. Dimensi, satuan, dan hasil terakhir disimpan di perangkat ini dan dipulihkan saat berikutnya; Atur ulang menghapusnya. Pilihan bahasa dan tampilan juga disimpan di perangkat. Iklan banner standar tampil di bagian bawah layar dan memerlukan koneksi internet.';
 
   @override
   String get adPrivacyOptions => 'Opsi privasi iklan';
 
   @override
   String get adPrivacyError => 'Opsi privasi tidak tersedia. Coba lagi nanti.';
+
+  @override
+  String get copyResultTooltip => 'Salin hasil';
+
+  @override
+  String get shareResultTooltip => 'Bagikan hasil';
+
+  @override
+  String get resultCopied => 'Hasil disalin';
+
+  @override
+  String get tryExample => 'Coba contoh';
+
+  @override
+  String summaryBox(String value) {
+    return 'Dimensi kotak: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Dimensi barang: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Susunan terbaik: $value';
+  }
 }

@@ -55,7 +55,14 @@
   "helpLimitsTitle": "Validazione e limitazioni",
   "helpLimitsContent": "Tutti e sei i valori sono obbligatori. Ognuno deve essere un numero positivo fino a 1.000.000.000 con al massimo 3 decimali. Per i decimali usa la virgola, come in 8,5. Non usare separatori delle migliaia: scrivi 1000, non 1.000 o 1 000, e non combinare il punto con la virgola. Gli oggetti sono considerati rigidi e identici, tutti con lo stesso orientamento in una griglia dritta: niente orientamenti misti o inclinati, imbottitura, spessore delle pareti, peso o fragilità. L’unità serve solo a etichettare i risultati; i valori non vengono convertiti.",
   "helpDataAndPrivacyTitle": "Dati locali e annunci",
-  "helpDataAndPrivacyContent": "I calcoli avvengono sul dispositivo. Le dimensioni non vengono salvate né inviate e si cancellano alla chiusura dell’app; sul dispositivo vengono salvati solo la lingua e l’aspetto scelti. In fondo allo schermo compare un banner pubblicitario standard che richiede una connessione a Internet.",
+  "helpDataAndPrivacyContent": "I calcoli avvengono sul dispositivo e l’app non invia nulla di sua iniziativa. Dimensioni e risultato lasciano il dispositivo solo se tocchi «Copia risultato» o «Condividi risultato» e scegli tu dove incollarli o inviarli. Le ultime dimensioni, l’unità e il risultato vengono salvati su questo dispositivo e ripristinati la volta successiva; Reimposta li cancella. Anche la lingua e l’aspetto scelti vengono salvati sul dispositivo. In fondo allo schermo compare un banner pubblicitario standard che richiede una connessione a Internet.",
   "adPrivacyOptions": "Privacy degli annunci",
-  "adPrivacyError": "Le opzioni sulla privacy non sono disponibili. Riprova più tardi."
+  "adPrivacyError": "Le opzioni sulla privacy non sono disponibili. Riprova più tardi.",
+  "copyResultTooltip": "Copia risultato",
+  "shareResultTooltip": "Condividi risultato",
+  "resultCopied": "Risultato copiato",
+  "tryExample": "Prova esempio",
+  "summaryBox": "Dimensioni scatola: {value}",
+  "summaryItem": "Dimensioni oggetto: {value}",
+  "summaryBestFit": "Migliore disposizione: {value}"
 }

@@ -197,7 +197,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Les calculs sont effectués sur votre appareil. Les dimensions ne sont ni enregistrées ni envoyées et disparaissent à la fermeture de l’app ; seules la langue et l’apparence choisies sont stockées sur l’appareil. Une bannière publicitaire standard s’affiche en bas de l’écran et nécessite une connexion Internet.';
+      'Les calculs sont effectués sur votre appareil et l’app n’envoie rien d’elle-même. Les dimensions et le résultat ne quittent l’appareil que si vous touchez « Copier le résultat » ou « Partager le résultat » et choisissez où les coller ou les envoyer. Les dernières dimensions, l’unité et le résultat sont enregistrés sur cet appareil et restaurés la fois suivante ; Réinitialiser les efface. La langue et l’apparence choisies sont aussi stockées sur l’appareil. Une bannière publicitaire standard s’affiche en bas de l’écran et nécessite une connexion Internet.';
 
   @override
   String get adPrivacyOptions => 'Confidentialité des publicités';
@@ -205,4 +205,31 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Les options de confidentialité sont indisponibles. Réessayez plus tard.';
+
+  @override
+  String get copyResultTooltip => 'Copier le résultat';
+
+  @override
+  String get shareResultTooltip => 'Partager le résultat';
+
+  @override
+  String get resultCopied => 'Résultat copié';
+
+  @override
+  String get tryExample => 'Essayer l’exemple';
+
+  @override
+  String summaryBox(String value) {
+    return 'Dimensions de la boîte : $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Dimensions de l’article : $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Meilleur ajustement : $value';
+  }
 }

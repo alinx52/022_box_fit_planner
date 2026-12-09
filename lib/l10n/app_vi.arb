@@ -55,7 +55,14 @@
   "helpLimitsTitle": "Xác thực & Giới hạn",
   "helpLimitsContent": "Cả sáu giá trị đều bắt buộc. Mỗi giá trị phải là số dương không quá 1.000.000.000, tối đa 3 chữ số thập phân. Dùng dấu phẩy cho phần thập phân, ví dụ 8,5. Không dùng dấu phân cách hàng nghìn: nhập 1000, không phải 1.000 hay 1 000, và không trộn dấu chấm với dấu phẩy. Vật phẩm được coi là cứng và giống hệt nhau, tất cả cùng một hướng trong lưới thẳng: không tính hướng trộn lẫn hoặc đặt nghiêng, vật liệu đệm, độ dày thành hộp, trọng lượng hay độ dễ vỡ. Đơn vị chỉ dùng để ghi nhãn kết quả; giá trị không được quy đổi.",
   "helpDataAndPrivacyTitle": "Dữ liệu cục bộ & Quảng cáo",
-  "helpDataAndPrivacyContent": "Việc tính toán diễn ra trên thiết bị của bạn. Kích thước không được lưu hay gửi đi và sẽ mất khi đóng ứng dụng; chỉ ngôn ngữ và giao diện bạn chọn được lưu trên thiết bị. Một quảng cáo biểu ngữ tiêu chuẩn hiển thị ở cuối màn hình và cần kết nối internet.",
+  "helpDataAndPrivacyContent": "Việc tính toán diễn ra trên thiết bị của bạn và ứng dụng không tự gửi đi bất cứ thứ gì. Kích thước và kết quả chỉ rời khỏi thiết bị khi bạn nhấn “Sao chép kết quả” hoặc “Chia sẻ kết quả” và tự chọn nơi dán hoặc gửi. Kích thước, đơn vị và kết quả gần nhất được lưu trên thiết bị này và khôi phục vào lần sau; Đặt lại sẽ xóa chúng. Ngôn ngữ và giao diện bạn chọn cũng được lưu trên thiết bị. Một quảng cáo biểu ngữ tiêu chuẩn hiển thị ở cuối màn hình và cần kết nối internet.",
   "adPrivacyOptions": "Tùy chọn quyền riêng tư quảng cáo",
-  "adPrivacyError": "Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau."
+  "adPrivacyError": "Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau.",
+  "copyResultTooltip": "Sao chép kết quả",
+  "shareResultTooltip": "Chia sẻ kết quả",
+  "resultCopied": "Đã sao chép kết quả",
+  "tryExample": "Thử ví dụ",
+  "summaryBox": "Kích thước hộp: {value}",
+  "summaryItem": "Kích thước vật phẩm: {value}",
+  "summaryBestFit": "Cách xếp tốt nhất: {value}"
 }

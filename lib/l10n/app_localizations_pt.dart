@@ -197,7 +197,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma e a aparência escolhidos ficam salvos no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
+      'Os cálculos são feitos no seu dispositivo e o app não envia nada por conta própria. As dimensões e o resultado só saem do dispositivo se você tocar em “Copiar resultado” ou “Compartilhar resultado” e escolher onde colar ou enviar. As últimas dimensões, a unidade e o resultado ficam salvos neste dispositivo e são restaurados na próxima vez; Redefinir apaga esses dados. O idioma e a aparência escolhidos também ficam salvos no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -205,6 +205,33 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
+
+  @override
+  String get copyResultTooltip => 'Copiar resultado';
+
+  @override
+  String get shareResultTooltip => 'Compartilhar resultado';
+
+  @override
+  String get resultCopied => 'Resultado copiado';
+
+  @override
+  String get tryExample => 'Testar exemplo';
+
+  @override
+  String summaryBox(String value) {
+    return 'Dimensões da caixa: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Dimensões do item: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Melhor encaixe: $value';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -399,7 +426,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os cálculos são feitos no seu dispositivo. As dimensões não são salvas nem enviadas e são apagadas ao fechar o app; apenas o idioma e a aparência escolhidos ficam salvos no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
+      'Os cálculos são feitos no seu dispositivo e o app não envia nada por conta própria. As dimensões e o resultado só saem do dispositivo se você tocar em “Copiar resultado” ou “Compartilhar resultado” e escolher onde colar ou enviar. As últimas dimensões, a unidade e o resultado ficam salvos neste dispositivo e são restaurados na próxima vez; Redefinir apaga esses dados. O idioma e a aparência escolhidos também ficam salvos no dispositivo. Um banner de anúncio padrão aparece na parte inferior da tela e precisa de conexão com a internet.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -407,4 +434,31 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get adPrivacyError =>
       'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
+
+  @override
+  String get copyResultTooltip => 'Copiar resultado';
+
+  @override
+  String get shareResultTooltip => 'Compartilhar resultado';
+
+  @override
+  String get resultCopied => 'Resultado copiado';
+
+  @override
+  String get tryExample => 'Testar exemplo';
+
+  @override
+  String summaryBox(String value) {
+    return 'Dimensões da caixa: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Dimensões do item: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Melhor encaixe: $value';
+  }
 }

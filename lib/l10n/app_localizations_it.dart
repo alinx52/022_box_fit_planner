@@ -197,7 +197,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'I calcoli avvengono sul dispositivo. Le dimensioni non vengono salvate né inviate e si cancellano alla chiusura dell’app; sul dispositivo vengono salvati solo la lingua e l’aspetto scelti. In fondo allo schermo compare un banner pubblicitario standard che richiede una connessione a Internet.';
+      'I calcoli avvengono sul dispositivo e l’app non invia nulla di sua iniziativa. Dimensioni e risultato lasciano il dispositivo solo se tocchi «Copia risultato» o «Condividi risultato» e scegli tu dove incollarli o inviarli. Le ultime dimensioni, l’unità e il risultato vengono salvati su questo dispositivo e ripristinati la volta successiva; Reimposta li cancella. Anche la lingua e l’aspetto scelti vengono salvati sul dispositivo. In fondo allo schermo compare un banner pubblicitario standard che richiede una connessione a Internet.';
 
   @override
   String get adPrivacyOptions => 'Privacy degli annunci';
@@ -205,4 +205,31 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Le opzioni sulla privacy non sono disponibili. Riprova più tardi.';
+
+  @override
+  String get copyResultTooltip => 'Copia risultato';
+
+  @override
+  String get shareResultTooltip => 'Condividi risultato';
+
+  @override
+  String get resultCopied => 'Risultato copiato';
+
+  @override
+  String get tryExample => 'Prova esempio';
+
+  @override
+  String summaryBox(String value) {
+    return 'Dimensioni scatola: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Dimensioni oggetto: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Migliore disposizione: $value';
+  }
 }

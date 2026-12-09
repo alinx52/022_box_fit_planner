@@ -197,7 +197,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Việc tính toán diễn ra trên thiết bị của bạn. Kích thước không được lưu hay gửi đi và sẽ mất khi đóng ứng dụng; chỉ ngôn ngữ và giao diện bạn chọn được lưu trên thiết bị. Một quảng cáo biểu ngữ tiêu chuẩn hiển thị ở cuối màn hình và cần kết nối internet.';
+      'Việc tính toán diễn ra trên thiết bị của bạn và ứng dụng không tự gửi đi bất cứ thứ gì. Kích thước và kết quả chỉ rời khỏi thiết bị khi bạn nhấn “Sao chép kết quả” hoặc “Chia sẻ kết quả” và tự chọn nơi dán hoặc gửi. Kích thước, đơn vị và kết quả gần nhất được lưu trên thiết bị này và khôi phục vào lần sau; Đặt lại sẽ xóa chúng. Ngôn ngữ và giao diện bạn chọn cũng được lưu trên thiết bị. Một quảng cáo biểu ngữ tiêu chuẩn hiển thị ở cuối màn hình và cần kết nối internet.';
 
   @override
   String get adPrivacyOptions => 'Tùy chọn quyền riêng tư quảng cáo';
@@ -205,4 +205,31 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau.';
+
+  @override
+  String get copyResultTooltip => 'Sao chép kết quả';
+
+  @override
+  String get shareResultTooltip => 'Chia sẻ kết quả';
+
+  @override
+  String get resultCopied => 'Đã sao chép kết quả';
+
+  @override
+  String get tryExample => 'Thử ví dụ';
+
+  @override
+  String summaryBox(String value) {
+    return 'Kích thước hộp: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Kích thước vật phẩm: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Cách xếp tốt nhất: $value';
+  }
 }

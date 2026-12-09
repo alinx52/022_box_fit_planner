@@ -197,7 +197,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Die Berechnung erfolgt auf Ihrem Gerät. Maße werden weder gespeichert noch gesendet und beim Schließen der App verworfen; nur die gewählte Sprache und Darstellung werden auf dem Gerät gespeichert. Unten auf dem Bildschirm erscheint ein Standard-Werbebanner, das eine Internetverbindung benötigt.';
+      'Die Berechnung erfolgt auf Ihrem Gerät, und die App sendet von sich aus nichts. Maße und Ergebnis verlassen das Gerät nur, wenn Sie auf „Ergebnis kopieren“ oder „Ergebnis teilen“ tippen und selbst wählen, wo Sie sie einfügen oder wohin Sie sie senden. Die zuletzt eingegebenen Maße, die Einheit und das Ergebnis werden auf diesem Gerät gespeichert und beim nächsten Start wiederhergestellt; Zurücksetzen löscht sie. Auch die gewählte Sprache und Darstellung werden auf dem Gerät gespeichert. Unten auf dem Bildschirm erscheint ein Standard-Werbebanner, das eine Internetverbindung benötigt.';
 
   @override
   String get adPrivacyOptions => 'Datenschutz für Werbung';
@@ -205,4 +205,31 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Datenschutzoptionen sind nicht verfügbar. Bitte später erneut versuchen.';
+
+  @override
+  String get copyResultTooltip => 'Ergebnis kopieren';
+
+  @override
+  String get shareResultTooltip => 'Ergebnis teilen';
+
+  @override
+  String get resultCopied => 'Ergebnis kopiert';
+
+  @override
+  String get tryExample => 'Beispiel testen';
+
+  @override
+  String summaryBox(String value) {
+    return 'Kartonmaße: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return 'Gegenstandsmaße: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return 'Beste Passform: $value';
+  }
 }

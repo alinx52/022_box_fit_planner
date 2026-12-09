@@ -196,13 +196,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言和外观。屏幕底部会显示标准横幅广告，加载广告需要联网。';
+      '计算在设备上完成，应用不会自行发送任何内容。只有当您点按“复制结果”或“分享结果”并自行选择粘贴或发送位置时，尺寸和结果才会离开设备。最近输入的尺寸、单位和结果会保存在此设备上，下次打开时恢复；点击重置即可删除。您选择的语言和外观也保存在设备上。屏幕底部会显示标准横幅广告，加载广告需要联网。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
 
   @override
   String get adPrivacyError => '暂时无法打开隐私选项，请稍后重试。';
+
+  @override
+  String get copyResultTooltip => '复制结果';
+
+  @override
+  String get shareResultTooltip => '分享结果';
+
+  @override
+  String get resultCopied => '结果已复制';
+
+  @override
+  String get tryExample => '试用示例';
+
+  @override
+  String summaryBox(String value) {
+    return '箱子尺寸: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return '物品尺寸: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return '最佳方案: $value';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -396,13 +423,40 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '计算在设备上完成。输入的尺寸不会被保存或发送，关闭应用后即清除；设备上只保存您选择的语言和外观。屏幕底部会显示标准横幅广告，加载广告需要联网。';
+      '计算在设备上完成，应用不会自行发送任何内容。只有当您点按“复制结果”或“分享结果”并自行选择粘贴或发送位置时，尺寸和结果才会离开设备。最近输入的尺寸、单位和结果会保存在此设备上，下次打开时恢复；点击重置即可删除。您选择的语言和外观也保存在设备上。屏幕底部会显示标准横幅广告，加载广告需要联网。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
 
   @override
   String get adPrivacyError => '暂时无法打开隐私选项，请稍后重试。';
+
+  @override
+  String get copyResultTooltip => '复制结果';
+
+  @override
+  String get shareResultTooltip => '分享结果';
+
+  @override
+  String get resultCopied => '结果已复制';
+
+  @override
+  String get tryExample => '试用示例';
+
+  @override
+  String summaryBox(String value) {
+    return '箱子尺寸: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return '物品尺寸: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return '最佳方案: $value';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -596,11 +650,38 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '計算在裝置上完成。輸入的尺寸不會被儲存或傳送，關閉應用程式後即清除；裝置上只儲存您選擇的語言和外觀。畫面底部會顯示標準橫幅廣告，載入廣告需要網路連線。';
+      '計算在裝置上完成，應用程式不會自行傳送任何內容。只有當您點選「複製結果」或「分享結果」並自行選擇貼上或傳送位置時，尺寸和結果才會離開裝置。最近輸入的尺寸、單位和結果會儲存在此裝置上，下次開啟時恢復；點選重設即可刪除。您選擇的語言和外觀也儲存在裝置上。畫面底部會顯示標準橫幅廣告，載入廣告需要網路連線。';
 
   @override
   String get adPrivacyOptions => '廣告隱私選項';
 
   @override
   String get adPrivacyError => '暫時無法開啟隱私選項，請稍後再試。';
+
+  @override
+  String get copyResultTooltip => '複製結果';
+
+  @override
+  String get shareResultTooltip => '分享結果';
+
+  @override
+  String get resultCopied => '已複製結果';
+
+  @override
+  String get tryExample => '試用範例';
+
+  @override
+  String summaryBox(String value) {
+    return '箱子尺寸: $value';
+  }
+
+  @override
+  String summaryItem(String value) {
+    return '物品尺寸: $value';
+  }
+
+  @override
+  String summaryBestFit(String value) {
+    return '最佳方案: $value';
+  }
 }

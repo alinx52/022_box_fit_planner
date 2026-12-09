@@ -6,18 +6,6 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 // app_factory admob: begin
 val factoryAdMobProperties = Properties()
 val factoryAdMobPropertiesFile = rootProject.file("admob.properties")
@@ -73,18 +61,6 @@ android {
     manifestPlaceholders["admobAppId"] = factoryAdMobAppId
     // app_factory admob: end
 
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.alinxs.apps.box_fit_planner"
         // You can update the following values to match your application needs.
@@ -101,20 +77,6 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
 
     // app_factory release signing: begin
     signingConfigs {
